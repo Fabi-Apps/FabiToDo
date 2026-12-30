@@ -198,16 +198,28 @@ object AlarmSchedulerHelper {
         if (!task.isRepeat || task.repeatType == RepeatType.NONE) return null
         val now = System.currentTimeMillis()
         val baseDue = task.dueDate ?: task.reminderTime ?: now
-        val reminderOffsetMs = if (task.dueDate != null && task.reminderTime != null) {
-            (task.dueDate - task.reminderTime).coerceAtLeast(0L)
+        val timeParts = task.dueTime?.split(":")
+        val hour = timeParts?.getOrNull(0)?.toIntOrNull()
+        val minute = timeParts?.getOrNull(1)?.toIntOrNull()
+
+        val baseExactDue = if (task.dueDate != null && hour != null && minute != null) {
+            Calendar.getInstance().apply {
+                timeInMillis = task.dueDate
+                set(Calendar.HOUR_OF_DAY, hour)
+                set(Calendar.MINUTE, minute)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+        } else {
+            task.dueDate
+        }
+        val reminderOffsetMs = if (baseExactDue != null && task.reminderTime != null) {
+            (baseExactDue - task.reminderTime).coerceAtLeast(0L)
         } else {
             0L
         }
 
         val dueCal = Calendar.getInstance().apply { timeInMillis = baseDue }
-        val timeParts = task.dueTime?.split(":")
-        val hour = timeParts?.getOrNull(0)?.toIntOrNull()
-        val minute = timeParts?.getOrNull(1)?.toIntOrNull()
 
         var safety = 0
         var effectiveTimeMillis: Long
@@ -233,7 +245,7 @@ object AlarmSchedulerHelper {
         } while (effectiveTimeMillis <= now && safety < 3650)
 
         if (effectiveTimeMillis <= now) return null
-        val nextDue = dueCal.timeInMillis
+        val nextDue = effectiveTimeMillis
         val nextReminder = if (task.reminderTime != null) {
             (effectiveTimeMillis - reminderOffsetMs).coerceAtLeast(now + 1000L)
         } else {

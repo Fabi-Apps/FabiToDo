@@ -73,7 +73,7 @@ fun AccountSettingsDialog(
     val avatarUrl = remember(currentUser?.photoUrl) {
         currentUser?.photoUrl?.toString()?.let { url ->
             if (url.contains("googleusercontent.com")) {
-                url.replace("=s96-c", "=s400").replace("-c", "")
+                url.replace(Regex("=s\\d+-c$"), "=s400")
             } else {
                 url
             }

@@ -174,7 +174,7 @@ class TaskViewModel @Inject constructor(
             try {
                 val key = if (apiKey.isNotBlank()) apiKey else com.fabian.todolist.BuildConfig.GEMINI_API_KEY
             
-                val categoriesListStr = if (categories.isEmpty()) "[\"General\"]" else categories.joinToString(prefix = "[", postfix = "]") { "\"$it\"" }
+                val categoriesListStr = JSONArray(if (categories.isEmpty()) listOf("General") else categories).toString()
                 val languageName = if (langCode == "system") Locale.getDefault().displayLanguage else java.util.Locale.forLanguageTag(langCode).displayLanguage
 
                 val promptText = """
@@ -365,12 +365,13 @@ class TaskViewModel @Inject constructor(
                 if (task.isDeleted) return@filter false
                 
                 // Category filter
+                val showCompleted = state.selectedStatus == com.fabian.todolist.data.TaskStatus.COMPLETED
                 val categoryMatch = when (state.selectedCategory) {
                     SystemCategory.COMPLETED -> task.isCompleted
                     SystemCategory.ALL_TASKS,
-                    SystemCategory.EISENHOWER -> !task.isCompleted
+                    SystemCategory.EISENHOWER -> !task.isCompleted || showCompleted
                     SystemCategory.CALENDAR -> !task.isDeleted
-                    else -> task.category == state.selectedCategory && !task.isCompleted
+                    else -> task.category == state.selectedCategory && (!task.isCompleted || showCompleted)
                 }
                 if (!categoryMatch) return@filter false
             }
@@ -454,10 +455,10 @@ class TaskViewModel @Inject constructor(
         val dayAfterDayAfterTomorrow = cal.timeInMillis
 
         cal.timeInMillis = today
-        cal.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
-        cal.add(Calendar.WEEK_OF_YEAR, 1)
+        val daysUntilNextMonday = 7 - ((cal.get(Calendar.DAY_OF_WEEK) + 5) % 7)
+        cal.add(Calendar.DAY_OF_YEAR, daysUntilNextMonday)
         if (cal.timeInMillis < dayAfterDayAfterTomorrow) {
-             cal.add(Calendar.WEEK_OF_YEAR, 1)
+            cal.add(Calendar.WEEK_OF_YEAR, 1)
         }
         val endOfWeek = cal.timeInMillis
 
@@ -543,7 +544,7 @@ class TaskViewModel @Inject constructor(
     }
 
     fun restoreTask(task: Task) {
-        updateTask(task.copy(isDeleted = false))
+        updateTask(task.copy(isDeleted = false, deletedTimestamp = 0L))
     }
 
     fun emptyTrash() {
@@ -686,110 +687,13 @@ class TaskViewModel @Inject constructor(
         customCategories: List<String>,
         passphrase: String? = null
     ): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        try {
-            val prefs = getApplication<Application>().getSharedPreferences("fabitodo_preferences", Context.MODE_PRIVATE)
-            val byteBuffer = java.io.ByteArrayOutputStream()
-            val includeEncryptedSecrets = !passphrase.isNullOrBlank()
-
-            android.util.JsonWriter(java.io.OutputStreamWriter(byteBuffer, Charsets.UTF_8)).use { writer ->
-                writer.setIndent("  ")
-                writer.beginObject()
-
-                writer.name("categories")
-                writer.beginArray()
-                for (cat in customCategories) {
-                    writer.value(cat)
-                }
-                writer.endArray()
-
-                writer.name("categoryColors").value(prefs.getString("category_colors", "{}") ?: "{}")
-                writer.name("categoryIcons").value(prefs.getString("category_icons", "{}") ?: "{}")
-
-                writer.name("settings")
-                writer.beginObject()
-                writer.name("themeAccent").value(prefs.getString("accent_color", "system") ?: "system")
-                writer.name("themeDark").value(prefs.getString("theme_mode", "system") ?: "system")
-                writer.name("languageCode").value(prefs.getString("app_locale", "system") ?: "system")
-                writer.name("dateFormat").value(prefs.getString("date_format", "DD/MM/AA") ?: "DD/MM/AA")
-                writer.name("timeFormat").value(prefs.getString("time_format", "24h") ?: "24h")
-                writer.name("longPressAction").value(prefs.getString("long_press_action", "select") ?: "select")
-                writer.name("confirmOnDelete").value(prefs.getBoolean("confirm_on_delete", true))
-                writer.name("hapticFeedbackOnComplete").value(prefs.getBoolean("haptic_feedback_on_complete", true))
-                writer.name("requireBiometrics").value(prefs.getBoolean("require_biometrics", false))
-                writer.name("secureScreenMode").value(prefs.getBoolean("secure_screen_mode", false))
-                writer.name("encryptBackups").value(prefs.getBoolean("encrypt_backups", false))
-                writer.name("globalNotificationsEnabled").value(prefs.getBoolean("global_notifications_enabled", true))
-                writer.name("quickAddNotificationEnabled").value(prefs.getBoolean("quick_add_notification_enabled", false))
-                writer.name("quickAddNotificationInterval").value(prefs.getString("quick_add_notification_interval", "off") ?: "off")
-                writer.name("quickAddQuietHoursEnabled").value(prefs.getBoolean("quick_add_quiet_hours_enabled", true))
-                writer.name("notificationsSound").value(prefs.getBoolean("notifications_sound", true))
-                writer.name("notificationsVibrate").value(prefs.getBoolean("notifications_vibrate", true))
-                writer.name("reminderOffsetMinutes").value(prefs.getInt("reminder_offset_minutes", 0))
-                writer.name("snoozeDurationMinutes").value(prefs.getInt("snooze_duration_minutes", 10))
-                writer.name("aiModel").value(prefs.getString("ai_model", "gemini-3.8-flash") ?: "gemini-3.8-flash")
-                writer.name("aiLowLatencyMode").value(prefs.getBoolean("ai_low_latency_mode", true))
-                writer.name("aiSubtaskCount").value(prefs.getInt("ai_subtask_count", 5))
-                writer.name("aiKeyType").value(prefs.getString("ai_key_type", "public") ?: "public")
-                if (includeEncryptedSecrets) {
-                    val decryptedKey = com.fabian.todolist.util.SecurityCryptoHelper.readAndMigrateApiKey(prefs)
-                    writer.name("aiApiKey").value(decryptedKey)
-                }
-                writer.name("showAiBanner").value(prefs.getBoolean("show_ai_banner", true))
-                writer.name("showBackupCard").value(prefs.getBoolean("show_backup_card", true))
-                writer.name("userDisplayName").value(prefs.getString("user_display_name", "") ?: "")
-                writer.name("trashRetentionDays").value(prefs.getInt("trash_retention_days", 30))
-                writer.endObject()
-
-                writer.name("tasks")
-                writer.beginArray()
-                for (task in tasks) {
-                    writer.beginObject()
-                    writer.name("title").value(task.title)
-                    writer.name("description").value(task.description)
-                    if (task.dueDate != null) writer.name("dueDate").value(task.dueDate)
-                    if (task.dueTime != null) writer.name("dueTime").value(task.dueTime)
-                    writer.name("isCompleted").value(task.isCompleted)
-                    writer.name("category").value(task.category)
-                    writer.name("priority").value(task.priority)
-                    if (task.reminderTime != null) writer.name("reminderTime").value(task.reminderTime)
-                    writer.name("isRepeat").value(task.isRepeat)
-                    writer.name("repeatType").value(task.repeatType)
-                    writer.name("isDeleted").value(task.isDeleted)
-                    writer.name("displayOrder").value(task.displayOrder)
-
-                    writer.name("subtasks")
-                    writer.beginArray()
-                    for (sub in task.subtasks) {
-                        writer.beginObject()
-                        writer.name("id").value(sub.id)
-                        writer.name("title").value(sub.title)
-                        writer.name("isCompleted").value(sub.isCompleted)
-                        writer.endObject()
-                    }
-                    writer.endArray()
-
-                    writer.endObject()
-                }
-                writer.endArray()
-                writer.endObject()
-                writer.flush()
-            }
-
-            val rawBytes = byteBuffer.toByteArray()
-            val finalBytes = if (!passphrase.isNullOrBlank()) {
-                com.fabian.todolist.util.SecurityCryptoHelper.encryptBackupBytes(rawBytes, passphrase)
-            } else {
-                rawBytes
-            }
-            outputStream.write(finalBytes)
-            outputStream.flush()
-            true
-        } catch (e: Exception) {
-            if (com.fabian.todolist.BuildConfig.DEBUG) {
-                Log.e("TaskViewModel", "Error streaming backup export", e)
-            }
-            false
-        }
+        com.fabian.todolist.util.LocalBackupHelper.writeBackupToStream(
+            context = getApplication(),
+            outputStream = outputStream,
+            tasks = tasks,
+            customCategories = customCategories,
+            passphrase = passphrase
+        )
     }
 
     suspend fun importBackupFromStream(
@@ -907,57 +811,92 @@ class TaskViewModel @Inject constructor(
 
                                 while (reader.hasNext()) {
                                     when (reader.nextName()) {
-                                        "title" -> title = reader.nextString()
-                                        "description" -> description = reader.nextString()
+                                        "title" -> {
+                                            if (reader.peek() == android.util.JsonToken.STRING) title = reader.nextString()
+                                            else reader.skipValue()
+                                        }
+                                        "description" -> {
+                                            if (reader.peek() == android.util.JsonToken.STRING) description = reader.nextString()
+                                            else reader.skipValue()
+                                        }
                                         "dueDate" -> {
-                                            if (reader.peek() == android.util.JsonToken.NULL) {
-                                                reader.nextNull()
-                                            } else {
-                                                dueDate = reader.nextLong()
-                                            }
+                                            if (reader.peek() == android.util.JsonToken.NUMBER) dueDate = reader.nextLong()
+                                            else reader.skipValue()
                                         }
                                         "dueTime" -> {
-                                            if (reader.peek() == android.util.JsonToken.NULL) {
-                                                reader.nextNull()
-                                            } else {
-                                                dueTime = reader.nextString()
-                                            }
+                                            if (reader.peek() == android.util.JsonToken.STRING) dueTime = reader.nextString()
+                                            else reader.skipValue()
                                         }
-                                        "isCompleted" -> isCompleted = reader.nextBoolean()
-                                        "category" -> category = reader.nextString()
-                                        "priority" -> priority = reader.nextString()
+                                        "isCompleted" -> {
+                                            if (reader.peek() == android.util.JsonToken.BOOLEAN) isCompleted = reader.nextBoolean()
+                                            else reader.skipValue()
+                                        }
+                                        "category" -> {
+                                            if (reader.peek() == android.util.JsonToken.STRING) category = reader.nextString()
+                                            else reader.skipValue()
+                                        }
+                                        "priority" -> {
+                                            if (reader.peek() == android.util.JsonToken.STRING) priority = reader.nextString()
+                                            else reader.skipValue()
+                                        }
                                         "reminderTime" -> {
-                                            if (reader.peek() == android.util.JsonToken.NULL) {
-                                                reader.nextNull()
-                                            } else {
-                                                reminderTime = reader.nextLong()
-                                            }
+                                            if (reader.peek() == android.util.JsonToken.NUMBER) reminderTime = reader.nextLong()
+                                            else reader.skipValue()
                                         }
-                                        "isRepeat" -> isRepeat = reader.nextBoolean()
-                                        "repeatType" -> repeatType = reader.nextString()
-                                        "isDeleted" -> isDeleted = reader.nextBoolean()
-                                        "displayOrder" -> displayOrder = reader.nextInt()
+                                        "isRepeat" -> {
+                                            if (reader.peek() == android.util.JsonToken.BOOLEAN) isRepeat = reader.nextBoolean()
+                                            else reader.skipValue()
+                                        }
+                                        "repeatType" -> {
+                                            if (reader.peek() == android.util.JsonToken.STRING) repeatType = reader.nextString()
+                                            else reader.skipValue()
+                                        }
+                                        "isDeleted" -> {
+                                            if (reader.peek() == android.util.JsonToken.BOOLEAN) isDeleted = reader.nextBoolean()
+                                            else reader.skipValue()
+                                        }
+                                        "displayOrder" -> {
+                                            if (reader.peek() == android.util.JsonToken.NUMBER) displayOrder = reader.nextInt()
+                                            else reader.skipValue()
+                                        }
                                         "subtasks" -> {
-                                            reader.beginArray()
-                                            while (reader.hasNext()) {
-                                                reader.beginObject()
-                                                var subId = java.util.UUID.randomUUID().toString()
-                                                var subTitle = ""
-                                                var subCompleted = false
+                                            if (reader.peek() == android.util.JsonToken.BEGIN_ARRAY) {
+                                                reader.beginArray()
                                                 while (reader.hasNext()) {
-                                                    when (reader.nextName()) {
-                                                        "id" -> subId = reader.nextString()
-                                                        "title" -> subTitle = reader.nextString()
-                                                        "isCompleted" -> subCompleted = reader.nextBoolean()
-                                                        else -> reader.skipValue()
+                                                    if (reader.peek() == android.util.JsonToken.BEGIN_OBJECT) {
+                                                        reader.beginObject()
+                                                        var subId = java.util.UUID.randomUUID().toString()
+                                                        var subTitle = ""
+                                                        var subCompleted = false
+                                                        while (reader.hasNext()) {
+                                                            when (reader.nextName()) {
+                                                                "id" -> {
+                                                                    if (reader.peek() == android.util.JsonToken.STRING) subId = reader.nextString()
+                                                                    else reader.skipValue()
+                                                                }
+                                                                "title" -> {
+                                                                    if (reader.peek() == android.util.JsonToken.STRING) subTitle = reader.nextString()
+                                                                    else reader.skipValue()
+                                                                }
+                                                                "isCompleted" -> {
+                                                                    if (reader.peek() == android.util.JsonToken.BOOLEAN) subCompleted = reader.nextBoolean()
+                                                                    else reader.skipValue()
+                                                                }
+                                                                else -> reader.skipValue()
+                                                            }
+                                                        }
+                                                        reader.endObject()
+                                                        if (subTitle.isNotBlank()) {
+                                                            subtasks.add(Subtask(id = subId, title = subTitle, isCompleted = subCompleted))
+                                                        }
+                                                    } else {
+                                                        reader.skipValue()
                                                     }
                                                 }
-                                                reader.endObject()
-                                                if (subTitle.isNotBlank()) {
-                                                    subtasks.add(Subtask(id = subId, title = subTitle, isCompleted = subCompleted))
-                                                }
+                                                reader.endArray()
+                                            } else {
+                                                reader.skipValue()
                                             }
-                                            reader.endArray()
                                         }
                                         else -> reader.skipValue()
                                     }
@@ -1003,7 +942,12 @@ class TaskViewModel @Inject constructor(
 
             if (importedTasks.isNotEmpty()) {
                 importedTasks.chunked(250).forEach { chunk ->
-                    repository.insertTasks(chunk)
+                    val savedChunk = repository.insertTasks(chunk)
+                    savedChunk.forEach { saved ->
+                        if (saved.reminderTime != null && !saved.isCompleted && !saved.isDeleted) {
+                            scheduleReminder(saved)
+                        }
+                    }
                 }
             }
             com.fabian.todolist.util.BackupImportResult.Success

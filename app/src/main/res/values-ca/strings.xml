@@ -157,7 +157,7 @@
     <string name="completed_tasks">Tasques completades</string>
     <string name="completed_tasks_label">Completades</string>
     <string name="confirm">Confirma</string>
-    <string name="confirm_delete_category">Vols suprimir la categoria \"%s\" i totes les seves tasques?</string>
+    <string name="confirm_delete_category">Vols suprimir la categoria \"%s\"? Les tasques existents d\'aquesta categoria es mouran a General.</string>
     <string name="confirm_delete_task">Segur que vols suprimir aquesta tasca?</string>
     <string name="content_desc_add_tasks">Afegeix tasques</string>
     <string name="content_desc_alarm_trigger">Estat de l\'alarma</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">Descomposició automàtica de les tasques en passos estructurats i intuitius.</string>
     <string name="about_feature_ai_badge">IA de Gemini</string>
     <string name="about_feature_design_detail">Interfície adaptativa amb colors dinàmics, mode fosc i animacions fluides.</string>
-    <string name="about_signal_native">100% natiu d\'Android</string>
+    <string name="about_signal_native" formatted="false">100% natiu d\'Android</string>
     <string name="date_format_dmy_desc">Dia / Mes / Any (p. ex. 30/05/26)</string>
     <string name="date_format_mdy_desc">Mes / Dia / Any (p. ex. 05/30/26)</string>
     <string name="date_format_ymd_desc">Any / Mes / Dia (p. ex. 26/05/30)</string>
@@ -694,4 +694,18 @@
         <item>Ment clara, dia productiu. Afegeix una tasca nova.</item>
         <item>Com van els teus objectius? Afegeix una tasca diària.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Continua</string>
+    <string name="backup_password_empty_error">Introdueix una contrasenya</string>
+    <string name="backup_password_export_desc">Introdueix una contrasenya per xifrar aquest fitxer de còpia de seguretat abans de desar-lo. Desa-la en un lloc segur, ja que no es pot recuperar.</string>
+    <string name="backup_password_hint">Contrasenya</string>
+    <string name="backup_password_import_desc">Aquest fitxer de còpia de seguretat està xifrat. Introdueix la contrasenya utilitzada en exportar-lo.</string>
+    <string name="backup_password_title">Contrasenya de la còpia de seguretat</string>
+    <string name="backup_password_wrong_error">Contrasenya incorrecta o fitxer malmès</string>
+    <string name="category_error_duplicate">Ja existeix una categoria amb aquest nom.</string>
+    <string name="category_error_empty">Introdueix un nom de categoria.</string>
+    <string name="category_error_reserved">Aquest nom està reservat pel sistema.</string>
+    <string name="clear_filters_action">Esborra els filtres</string>
+    <string name="confirm_delete_category_title">Suprimeix la categoria</string>
+    <string name="empty_state_filtered_desc">Prova d\'esborrar la cerca o el filtre actiu per tornar a veure les teves tasques.</string>
+    <string name="empty_state_filtered_title">Cap tasca coincideix</string>
 </resources>

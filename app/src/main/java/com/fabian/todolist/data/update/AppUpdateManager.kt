@@ -248,10 +248,10 @@ class AppUpdateManager @Inject constructor(
     }
 
     companion object {
-        const val GITHUB_OWNER = "fabianfamr"
+        const val GITHUB_OWNER = "Fabi-Apps"
         const val GITHUB_REPO = "FabiToDo"
         const val GITHUB_API_BASE_URL = "https://api.github.com/"
-        const val RELEASES_WEB_URL = "https://github.com/fabianfamr/FabiToDo/releases"
+        const val RELEASES_WEB_URL = "https://github.com/Fabi-Apps/FabiToDo/releases"
         private const val UPDATE_NOTIFICATION_ID = 4202
         private const val KEY_LAST_CHECK_TIME = "last_update_check_time"
         private const val KEY_AUTO_CHECK_ENABLED = "auto_update_check_enabled"

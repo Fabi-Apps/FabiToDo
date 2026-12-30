@@ -1,41 +1,49 @@
 # 📝 FabiTodo — Gestor de Tareas Inteligente, Moderno y Multilingüe
 
-**FabiTodo** es un organizador de tareas de última generación diseñado para Android, construido desde cero utilizando **Jetpack Compose**, **Material 3 (Material You)**, y reforzado con una arquitectura reactiva industrial de alto rendimiento.
+**FabiToDo** (v2.2.0) es un organizador de tareas para Android, construido con **Jetpack Compose**, **Material 3 (Material You)** y una arquitectura reactiva orientada al rendimiento.
 
-La aplicación ofrece un balance perfecto entre privacidad absoluta (funcionamiento local-first con persistencia en **Room Database**) y la versatilidad de la nube (respaldos automáticos continuos con **Firebase Auth & Firestore** y acceso biométrico con Google Credentials Manager). Además, cuenta con un potente motor de categorización automática de tareas en lenguaje natural potenciado por **Gemini AI**.
+Repositorio oficial: [https://github.com/Fabi-Apps/FabiToDo](https://github.com/Fabi-Apps/FabiToDo)
+
+La aplicación equilibra privacidad (funcionamiento local-first con persistencia en **Room Database** y copias de seguridad automáticas en carpeta local) con sincronización en la nube (**Firebase Auth & Firestore** y acceso con Google Credentials Manager). Además, integra un asistente semántico potenciado por **Gemini AI**.
 
 ---
 
-## ✨ Características Principales
+## Características Principales
 
-### 🌐 1. Localización y Soporte Multilingüe Completo
-FabiTodo cuenta con traducciones nativas y completas integradas para un alcance verdaderamente global. La interfaz de usuario, formatos de fecha, alertas y notificaciones se adaptan automáticamente a:
-* **Inglés** (Predeterminado)
-* **Español** (es)
-* **Francés** (fr)
-* **Alemán** (de)
-* **Italiano** (it)
-* **Portugués** (pt)
-* **Ruso** (ru)
-* **Chino Simplificado** (zh)
-* **Japonés** (ja)
-* **Árabe** (ar - con soporte RTL completo)
+### 1. Localización y Soporte Multilingüe Completo
+FabiToDo incluye traducciones nativas para **16 idiomas**:
+* **Inglés** (predeterminado)
+* **Español** (`es`)
+* **Árabe** (`ar`, con soporte RTL)
+* **Catalán** (`ca`)
+* **Alemán** (`de`)
+* **Euskera** (`eu`)
+* **Francés** (`fr`)
+* **Gallego** (`gl`)
+* **Italiano** (`it`)
+* **Japonés** (`ja`)
+* **Neerlandés** (`nl`)
+* **Polaco** (`pl`)
+* **Portugués** (`pt`)
+* **Ruso** (`ru`)
+* **Turco** (`tr`)
+* **Chino simplificado** (`zh`)
 
-### 🤖 2. Inteligencia Artificial (Gemini AI Companion)
-No es un simple To-Do; FabiTodo incluye un motor semántico que:
-* **Autocategoriza** tus elementos de texto en carpetas lógicas.
-* **Sugiere Prioridades** automáticamente basándose en la fecha de vencimiento y el contexto.
-* **Genera Subtareas** complejas de manera inteligente a partir de una única e intuitiva línea escrita.
+### 2. Inteligencia Artificial (Gemini AI Companion)
+* **Autocategorización** de tareas según su contenido.
+* **Sugerencia de prioridades** a partir de la urgencia y la fecha de vencimiento.
+* **Generación de subtareas** paso a paso desde una sola descripción.
 
-### 🔒 3. Seguridad, Auth y Sincronización en la Nube
-* **Login sin Fricción:** Acceso rápido con un toque mediante **Google Tap (Credentials Manager API)** o inicio rápido como **Invitado (Offline Completo)**.
-* **Políticas de Respaldo:** Tus datos locales del dispositivo se empaquetan de forma encriptada y se sincronizan en tiempo real con **Firestore** si decides iniciar sesión.
-* **Harding del Manifiesto:** Bloqueo explícito de tráfico sin cifrar (`android:usesCleartextTraffic="false"`) para garantizar que todas las transacciones de red viajen cifradas de extremo a extremo a través de HTTPS.
+### 3. Seguridad, Autenticación y Copias de Seguridad
+* **Inicio de sesión flexible:** acceso con Google (Credentials Manager API) o uso completo en modo local.
+* **Sincronización en la nube:** respaldo continuo con **Firestore** cuando se vincula una cuenta.
+* **Copias locales manuales y automáticas:** exportación e importación con cifrado opcional por contraseña, además de respaldos periódicos automáticos (diarios o semanales) en una carpeta local elegida por el usuario, conservando las 5 copias más recientes.
+* **Endurecimiento del manifiesto:** bloqueo explícito de tráfico sin cifrar (`android:usesCleartextTraffic="false"`).
 
-### 🔔 4. Recordatorios Exactos y Alarmas del Sistema
-* Programación exacta de alertas críticas mediante el uso de `AlarmManager` con el permiso `SCHEDULE_EXACT_ALARM`.
-* Registro robusto ante reinicios de batería gracias al receptor de arranque asíncrono (`BOOT_COMPLETED`), garantizando que nunca te pierdas una tarea programada incluso si el móvil se apaga.
-* Corbeille inteligente con políticas de autorentención configurable (ej. 30 días) para restaurar tareas eliminadas por accidente.
+### 4. Recordatorios Exactos y Papelera Inteligente
+* Programación exacta de alertas con `AlarmManager` y el permiso `SCHEDULE_EXACT_ALARM`.
+* Reprogramación automática tras reinicio del dispositivo (`BOOT_COMPLETED`).
+* Papelera con retención configurable (por ejemplo, 30 días) para restaurar tareas eliminadas por accidente.
 
 ---
 

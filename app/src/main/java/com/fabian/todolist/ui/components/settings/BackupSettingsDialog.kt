@@ -1,5 +1,6 @@
 package com.fabian.todolist.ui.components.settings
 
+import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,6 +20,8 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.CloudUpload
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.BuildCircle
@@ -44,8 +47,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fabian.todolist.R
 import com.fabian.todolist.ui.TaskViewModel
 import com.fabian.todolist.ui.SettingsViewModel
+import com.fabian.todolist.util.AutoBackupResult
 import com.fabian.todolist.util.BackupImportResult
+import com.fabian.todolist.util.LocalBackupHelper
 import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Date
 
 @Composable
 fun BackupSettingsDialog(
@@ -55,9 +62,15 @@ fun BackupSettingsDialog(
 ) {
     val showBackupCard by settingsViewModel.showBackupCard.collectAsStateWithLifecycle()
     val encryptBackups by settingsViewModel.encryptBackups.collectAsStateWithLifecycle()
+    val autoBackupEnabled by settingsViewModel.autoBackupEnabled.collectAsStateWithLifecycle()
+    val autoBackupFolderUri by settingsViewModel.autoBackupFolderUri.collectAsStateWithLifecycle()
+    val autoBackupIntervalDays by settingsViewModel.autoBackupIntervalDays.collectAsStateWithLifecycle()
+    val autoBackupLastTime by settingsViewModel.autoBackupLastTime.collectAsStateWithLifecycle()
+    val autoBackupLastStatus by settingsViewModel.autoBackupLastStatus.collectAsStateWithLifecycle()
     val storageStats by settingsViewModel.storageStats.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
+    var isRunningAutoBackup by remember { mutableStateOf(false) }
 
     var selectedExportFormat by rememberSaveable { mutableStateOf("json") }
     var isFormatMenuExpanded by remember { mutableStateOf(false) }
@@ -92,7 +105,11 @@ fun BackupSettingsDialog(
                         } else {
                             Toast.makeText(context, context.getString(R.string.toast_backup_export_error, context.getString(R.string.toast_write_error)), Toast.LENGTH_SHORT).show()
                         }
-                    }
+                    } ?: Toast.makeText(
+                        context,
+                        context.getString(R.string.toast_backup_export_error, context.getString(R.string.toast_write_error)),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 } catch (e: Exception) {
                     Toast.makeText(context, context.getString(R.string.toast_backup_export_error, e.message), Toast.LENGTH_SHORT).show()
                 }
@@ -132,6 +149,25 @@ fun BackupSettingsDialog(
                 } catch (e: Exception) {
                     Toast.makeText(context, context.getString(R.string.toast_backup_import_error, e.message), Toast.LENGTH_SHORT).show()
                 }
+            }
+        }
+    }
+
+    // Launcher for selecting persistent automatic local backup folder
+    val openTreeLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                context.contentResolver.takePersistableUriPermission(uri, flags)
+                settingsViewModel.setAutoBackupFolder(uri.toString())
+                if (!autoBackupEnabled) {
+                    settingsViewModel.setAutoBackupEnabled(true)
+                }
+                Toast.makeText(context, context.getString(R.string.auto_backup_folder_saved), Toast.LENGTH_SHORT).show()
+            } catch (_: SecurityException) {
+                Toast.makeText(context, context.getString(R.string.auto_backup_permission_error), Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -470,6 +506,210 @@ fun BackupSettingsDialog(
                                         text = stringResource(R.string.settings_import_backup),
                                         fontWeight = FontWeight.Bold
                                     )
+                                }
+                            }
+                        }
+                    }
+
+                    // Automatic Local Backup Card
+                    item {
+                        Card(
+                            shape = RoundedCornerShape(26.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.15f)
+                            ),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .animateContentSize()
+                        ) {
+                            Column(modifier = Modifier.padding(20.dp)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(44.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Schedule,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(14.dp))
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = stringResource(R.string.auto_backup_title),
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.auto_backup_subtitle),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                        )
+                                    }
+                                    Switch(
+                                        checked = autoBackupEnabled,
+                                        onCheckedChange = { enable ->
+                                            if (enable && autoBackupFolderUri.isNullOrBlank()) {
+                                                openTreeLauncher.launch(null)
+                                            } else {
+                                                settingsViewModel.setAutoBackupEnabled(enable)
+                                            }
+                                        }
+                                    )
+                                }
+
+                                AnimatedVisibility(
+                                    visible = autoBackupEnabled || !autoBackupFolderUri.isNullOrBlank(),
+                                    enter = fadeIn() + expandVertically(),
+                                    exit = fadeOut() + shrinkVertically()
+                                ) {
+                                    Column(modifier = Modifier.padding(top = 16.dp)) {
+                                        val folderLabel = remember(autoBackupFolderUri) {
+                                            LocalBackupHelper.extractFolderDisplayName(autoBackupFolderUri)
+                                        }
+                                        Surface(
+                                            shape = RoundedCornerShape(14.dp),
+                                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.FolderOpen,
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(10.dp))
+                                                Column(modifier = Modifier.weight(1f)) {
+                                                    Text(
+                                                        text = stringResource(R.string.auto_backup_folder_label),
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                    Text(
+                                                        text = folderLabel.ifBlank { stringResource(R.string.auto_backup_no_folder) },
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = MaterialTheme.colorScheme.onSurface
+                                                    )
+                                                }
+                                                TextButton(onClick = { openTreeLauncher.launch(null) }) {
+                                                    Text(stringResource(R.string.auto_backup_change_folder))
+                                                }
+                                            }
+                                        }
+
+                                        Spacer(modifier = Modifier.height(12.dp))
+
+                                        Text(
+                                            text = stringResource(R.string.auto_backup_frequency_label),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            FilterChip(
+                                                selected = autoBackupIntervalDays == 1,
+                                                onClick = { settingsViewModel.setAutoBackupIntervalDays(1) },
+                                                label = { Text(stringResource(R.string.auto_backup_daily)) }
+                                            )
+                                            FilterChip(
+                                                selected = autoBackupIntervalDays != 1,
+                                                onClick = { settingsViewModel.setAutoBackupIntervalDays(7) },
+                                                label = { Text(stringResource(R.string.auto_backup_weekly)) }
+                                            )
+                                        }
+
+                                        val lastText = remember(autoBackupLastTime, autoBackupLastStatus) {
+                                            if (autoBackupLastTime > 0L) {
+                                                DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+                                                    .format(Date(autoBackupLastTime))
+                                            } else {
+                                                null
+                                            }
+                                        }
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Text(
+                                            text = when (autoBackupLastStatus) {
+                                                "permission_lost" -> stringResource(R.string.auto_backup_permission_error)
+                                                "error" -> stringResource(R.string.auto_backup_error)
+                                                else -> if (lastText != null) {
+                                                    stringResource(R.string.auto_backup_last_run, lastText)
+                                                } else {
+                                                    stringResource(R.string.auto_backup_last_never)
+                                                }
+                                            },
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = if (autoBackupLastStatus == "permission_lost" || autoBackupLastStatus == "error") {
+                                                MaterialTheme.colorScheme.error
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                                            }
+                                        )
+
+                                        Spacer(modifier = Modifier.height(12.dp))
+
+                                        OutlinedButton(
+                                            onClick = {
+                                                if (autoBackupFolderUri.isNullOrBlank()) {
+                                                    openTreeLauncher.launch(null)
+                                                } else {
+                                                    isRunningAutoBackup = true
+                                                    settingsViewModel.runLocalAutoBackupNow { result ->
+                                                        isRunningAutoBackup = false
+                                                        val msgRes = when (result) {
+                                                            AutoBackupResult.SUCCESS -> R.string.auto_backup_success_toast
+                                                            AutoBackupResult.PERMISSION_LOST -> R.string.auto_backup_permission_error
+                                                            AutoBackupResult.NO_FOLDER -> R.string.auto_backup_no_folder
+                                                            AutoBackupResult.ERROR -> R.string.auto_backup_error
+                                                        }
+                                                        Toast.makeText(context, context.getString(msgRes), Toast.LENGTH_SHORT).show()
+                                                    }
+                                                }
+                                            },
+                                            enabled = !isRunningAutoBackup,
+                                            shape = RoundedCornerShape(14.dp),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .heightIn(min = 48.dp)
+                                        ) {
+                                            if (isRunningAutoBackup) {
+                                                CircularProgressIndicator(
+                                                    modifier = Modifier.size(18.dp),
+                                                    strokeWidth = 2.dp
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                            } else {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Backup,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                            }
+                                            Text(
+                                                text = stringResource(R.string.auto_backup_run_now),
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }

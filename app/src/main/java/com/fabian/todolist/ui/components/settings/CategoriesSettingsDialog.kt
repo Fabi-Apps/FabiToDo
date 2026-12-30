@@ -371,7 +371,7 @@ fun CategoriesSettingsDialog(
             shape = RoundedCornerShape(24.dp),
             title = {
                 Text(
-                    text = stringResource(R.string.delete_task),
+                    text = stringResource(R.string.confirm_delete_category_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )

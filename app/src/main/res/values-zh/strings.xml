@@ -157,7 +157,7 @@
     <string name="completed_tasks">已完成的任务</string>
     <string name="completed_tasks_label">已完成</string>
     <string name="confirm">确认</string>
-    <string name="confirm_delete_category">确定删除分类“%s”及其所有任务吗？</string>
+    <string name="confirm_delete_category">确定删除分类“%s”吗？该分类中的现有任务将移至“综合”。</string>
     <string name="confirm_delete_task">确定要删除此任务吗？</string>
     <string name="content_desc_add_tasks">添加任务</string>
     <string name="content_desc_alarm_trigger">闹钟状态</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">自动将任务分解为结构化、直观的步骤。</string>
     <string name="about_feature_ai_badge">Gemini AI</string>
     <string name="about_feature_design_detail">自适应界面，具备动态取色、深色模式和流畅动画。</string>
-    <string name="about_signal_native">100% Android 原生</string>
+    <string name="about_signal_native" formatted="false">100% Android 原生</string>
     <string name="date_format_dmy_desc">日 / 月 / 年（例如：30/05/26）</string>
     <string name="date_format_mdy_desc">月 / 日 / 年（例如：05/30/26）</string>
     <string name="date_format_ymd_desc">年 / 月 / 日（例如：26/05/30）</string>
@@ -693,4 +693,18 @@
         <item>头脑清爽，高效一天。添加一个新任务。</item>
         <item>目标进展如何？添加一个每日任务吧。</item>
     </string-array>
+    <string name="backup_password_confirm_btn">继续</string>
+    <string name="backup_password_empty_error">请输入密码</string>
+    <string name="backup_password_export_desc">在保存之前输入密码以加密此备份文件。请妥善保管，密码无法找回。</string>
+    <string name="backup_password_hint">密码</string>
+    <string name="backup_password_import_desc">此备份文件已加密，请输入导出时使用的密码。</string>
+    <string name="backup_password_title">备份密码</string>
+    <string name="backup_password_wrong_error">密码错误或文件已损坏</string>
+    <string name="category_error_duplicate">已存在同名分类。</string>
+    <string name="category_error_empty">请输入分类名称。</string>
+    <string name="category_error_reserved">此名称为系统保留名称。</string>
+    <string name="clear_filters_action">清除筛选</string>
+    <string name="confirm_delete_category_title">删除分类</string>
+    <string name="empty_state_filtered_desc">请尝试清除当前搜索词或状态筛选条件以重新查看您的任务。</string>
+    <string name="empty_state_filtered_title">没有匹配的任务</string>
 </resources>

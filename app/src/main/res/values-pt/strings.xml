@@ -154,7 +154,7 @@
     <string name="completed_tasks">Tarefas Concluídas</string>
     <string name="completed_tasks_label">Concluídas</string>
     <string name="confirm">Confirmar</string>
-    <string name="confirm_delete_category">Excluir categoria \"%s\" e todas as suas tarefas?</string>
+    <string name="confirm_delete_category">Excluir a categoria \"%s\"? As tarefas existentes nesta categoria serão movidas para Geral.</string>
     <string name="confirm_delete_task">Tem certeza de que deseja excluir esta tarefa?</string>
     <string name="content_desc_add_tasks">Adicionar tarefas</string>
     <string name="content_desc_alarm_trigger">Status do alarme</string>
@@ -670,7 +670,7 @@
     <string name="about_feature_ai_detail">Detalhamento automático de tarefas em passos estruturados e intuitivos.</string>
     <string name="about_feature_ai_badge">IA Gemini</string>
     <string name="about_feature_design_detail">Interface adaptável com cores dinâmicas, modo escuro e animações fluidas.</string>
-    <string name="about_signal_native">100% Android Nativo</string>
+    <string name="about_signal_native" formatted="false">100% Android Nativo</string>
     <string name="date_format_dmy_desc">Dia / Mês / Ano (Ex: 30/05/26)</string>
     <string name="date_format_mdy_desc">Mês / Dia / Ano (Ex: 05/30/26)</string>
     <string name="date_format_ymd_desc">Ano / Mês / Dia (Ex: 26/05/30)</string>
@@ -693,4 +693,18 @@
         <item>Mente organizada, dia produtivo. Adiciona uma tarefa.</item>
         <item>Como estão os teus objetivos? Adiciona uma meta hoje.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Continuar</string>
+    <string name="backup_password_empty_error">Digite uma senha</string>
+    <string name="backup_password_export_desc">Digite uma senha para criptografar este arquivo de backup antes de salvar. Guarde-a em um local seguro, pois não pode ser recuperada.</string>
+    <string name="backup_password_hint">Senha</string>
+    <string name="backup_password_import_desc">Este arquivo de backup está criptografado. Digite a senha usada ao exportá-lo.</string>
+    <string name="backup_password_title">Senha do backup</string>
+    <string name="backup_password_wrong_error">Senha incorreta ou arquivo corrompido</string>
+    <string name="category_error_duplicate">Já existe uma categoria com este nome.</string>
+    <string name="category_error_empty">Digite um nome para a categoria.</string>
+    <string name="category_error_reserved">Este nome é reservado pelo sistema.</string>
+    <string name="clear_filters_action">Limpar filtros</string>
+    <string name="confirm_delete_category_title">Excluir categoria</string>
+    <string name="empty_state_filtered_desc">Tente limpar a busca ou o filtro ativo para ver suas tarefas novamente.</string>
+    <string name="empty_state_filtered_title">Nenhuma tarefa correspondente</string>
 </resources>

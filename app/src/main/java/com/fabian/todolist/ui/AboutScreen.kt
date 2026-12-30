@@ -54,8 +54,8 @@ private fun ownerAndDeveloper(): AppContributor = AppContributor(
     detail = stringResource(R.string.about_owner_detail),
     badge = stringResource(R.string.about_owner_badge),
     iconVector = Icons.Rounded.Code,
-    avatarUrl = "https://github.com/fabianfamr.png",
-    url = "https://github.com/fabianfamr"
+    avatarUrl = "https://github.com/Fabi-Apps.png",
+    url = "https://github.com/Fabi-Apps/FabiToDo"
 )
 
 @Composable
@@ -66,7 +66,7 @@ private fun futureContributorsPlaceholder(): AppContributor = AppContributor(
     detail = stringResource(R.string.about_future_contributors_detail),
     badge = stringResource(R.string.about_future_contributors_badge),
     iconVector = Icons.Rounded.GroupAdd,
-    url = "https://github.com/fabianfamr"
+    url = "https://github.com/Fabi-Apps/FabiToDo"
 )
 
 @Composable
@@ -545,5 +545,10 @@ private fun openUrl(context: Context, url: String) {
         }
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
+        android.widget.Toast.makeText(
+            context,
+            context.getString(R.string.updates_no_browser_error),
+            android.widget.Toast.LENGTH_SHORT
+        ).show()
     }
 }

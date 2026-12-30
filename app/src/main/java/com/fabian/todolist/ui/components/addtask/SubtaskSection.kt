@@ -148,6 +148,8 @@ fun SubtaskSection(
                                 var isDragging by remember { mutableStateOf(false) }
                                 var offsetY by remember { mutableStateOf(0f) }
 
+                                val currentSubtasks by rememberUpdatedState(localSubtasks)
+                                val currentOnSubtasksChanged by rememberUpdatedState(onSubtasksChanged)
                                 val rowBackgroundColor = if (isDragging) {
                                     MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
                                 } else {
@@ -166,7 +168,7 @@ fun SubtaskSection(
                                             .size(36.dp)
                                             .clip(CircleShape)
                                             .background(if (isDragging) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f) else Color.Transparent)
-                                            .pointerInput(subtask) {
+                                            .pointerInput(subtask.id) {
                                                 detectVerticalDragGestures(
                                                     onDragStart = { isDragging = true },
                                                     onDragEnd = { isDragging = false; offsetY = 0f },
@@ -174,22 +176,24 @@ fun SubtaskSection(
                                                     onVerticalDrag = { change, dragAmount ->
                                                         change.consume()
                                                         offsetY += dragAmount
-                                                        val currentIndex = localSubtasks.indexOf(subtask)
-                                                        if (offsetY > 100f && currentIndex < localSubtasks.size - 1) {
-                                                            val updatedList = localSubtasks.toMutableList().apply {
+                                                        val latestList = currentSubtasks
+                                                        val currentIndex = latestList.indexOfFirst { it.id == subtask.id }
+                                                        if (currentIndex == -1) return@detectVerticalDragGestures
+                                                        if (offsetY > 100f && currentIndex < latestList.size - 1) {
+                                                            val updatedList = latestList.toMutableList().apply {
                                                                 val temp = get(currentIndex)
                                                                 set(currentIndex, get(currentIndex + 1))
                                                                 set(currentIndex + 1, temp)
                                                             }
-                                                            onSubtasksChanged(updatedList)
+                                                            currentOnSubtasksChanged(updatedList)
                                                             offsetY = 0f
                                                         } else if (offsetY < -100f && currentIndex > 0) {
-                                                            val updatedList = localSubtasks.toMutableList().apply {
+                                                            val updatedList = latestList.toMutableList().apply {
                                                                 val temp = get(currentIndex)
                                                                 set(currentIndex, get(currentIndex - 1))
                                                                 set(currentIndex - 1, temp)
                                                             }
-                                                            onSubtasksChanged(updatedList)
+                                                            currentOnSubtasksChanged(updatedList)
                                                             offsetY = 0f
                                                         }
                                                     }
@@ -255,6 +259,8 @@ fun SubtaskSection(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     if (title.isNotBlank() && onGenerateSubtasksWithAI != null) {
+                        val latestSubtasksForAi by rememberUpdatedState(localSubtasks)
+                        val latestOnSubtasksChangedForAi by rememberUpdatedState(onSubtasksChanged)
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
                             horizontalArrangement = Arrangement.End
@@ -262,7 +268,7 @@ fun SubtaskSection(
                             val magColor = Color(0xFF6366F1)
                             OutlinedButton(
                                 onClick = {
-                                    val existingSubtasksText = localSubtasks.joinToString(separator = "\n") { "- ${it.title} (Completada: ${it.isCompleted})" }
+                                    val existingSubtasksText = latestSubtasksForAi.joinToString(separator = "\n") { "- ${it.title} (Completada: ${it.isCompleted})" }
                                     onGenerateSubtasksWithAI(
                                         title,
                                         description,
@@ -278,7 +284,7 @@ fun SubtaskSection(
                                             if (genPriority.isNotBlank()) {
                                                 onPriorityChanged(genPriority)
                                             }
-                                            onSubtasksChanged(localSubtasks + subtasks.map { Subtask(title = it) })
+                                            latestOnSubtasksChangedForAi(latestSubtasksForAi + subtasks.map { Subtask(title = it) })
                                         },
                                         { error ->
                                             Toast.makeText(context, error, Toast.LENGTH_LONG).show()

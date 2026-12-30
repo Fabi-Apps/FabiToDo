@@ -102,8 +102,7 @@ fun TaskScreen(
     val groupedTasks by viewModel.groupedTasks.collectAsStateWithLifecycle()
     var isSearchExpanded by remember { mutableStateOf(false) }
 
-    if (selectedCategory == com.fabian.todolist.data.SystemCategory.CALENDAR ||
-        selectedCategory == com.fabian.todolist.data.SystemCategory.EISENHOWER) {
+    if (selectedCategory == com.fabian.todolist.data.SystemCategory.EISENHOWER) {
         androidx.activity.compose.BackHandler {
             viewModel.setSelectedCategory(com.fabian.todolist.data.SystemCategory.ALL_TASKS)
         }
@@ -421,7 +420,10 @@ fun TaskScreen(
                                             tasksToDeleteBatch = selectedTasks
                                         } else {
                                             selectedTasks.forEach { t -> viewModel.deleteTask(t) }
-                                            showUndoBatchSnackbar(selectedTasks)
+                                            val restorableTasks = selectedTasks.filter { !it.isDeleted }
+                                            if (restorableTasks.isNotEmpty()) {
+                                                showUndoBatchSnackbar(restorableTasks)
+                                            }
                                             selectedTaskIds.clear()
                                         }
                                     },
@@ -518,7 +520,9 @@ fun TaskScreen(
                                         taskToDelete = task
                                     } else {
                                         viewModel.deleteTask(task)
-                                        showUndoSnackbar(task)
+                                        if (!task.isDeleted) {
+                                            showUndoSnackbar(task)
+                                        }
                                     }
                                 },
                                 onUpdateSubtasks = { task, updatedSubtasks ->
@@ -568,43 +572,54 @@ fun TaskScreen(
                             .testTag("task_list"),
                         contentPadding = PaddingValues(top = 12.dp, bottom = 96.dp)
                     ) {
-                        item {
-                            if (selectedCategory == com.fabian.todolist.data.SystemCategory.TRASH) {
-                                com.fabian.todolist.ui.components.TrashBanner(
-                                    hasTasks = tasks.isNotEmpty(),
-                                    onEmptyTrash = { showEmptyTrashDialog = true }
-                                )
-                            } else {
-                                if (categoryTotalCount > 0) {
-                                    com.fabian.todolist.ui.components.TaskProgressHeaderCard(
-                                        totalCount = categoryTotalCount,
-                                        completedCount = categoryCompletedCount,
-                                        categoryName = selectedCategory,
-                                        modifier = Modifier.padding(bottom = 8.dp)
+                        item(key = "header_banner") {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
+                                    .animateItem()
+                            ) {
+                                if (selectedCategory == com.fabian.todolist.data.SystemCategory.TRASH) {
+                                    com.fabian.todolist.ui.components.TrashBanner(
+                                        hasTasks = tasks.isNotEmpty(),
+                                        onEmptyTrash = { showEmptyTrashDialog = true }
                                     )
+                                } else {
+                                    if (categoryTotalCount > 0) {
+                                        com.fabian.todolist.ui.components.TaskProgressHeaderCard(
+                                            totalCount = categoryTotalCount,
+                                            completedCount = categoryCompletedCount,
+                                            categoryName = selectedCategory,
+                                            modifier = Modifier.padding(bottom = 8.dp)
+                                        )
+                                    }
                                 }
                             }
                         }
 
                         if (selectedCategory == com.fabian.todolist.data.SystemCategory.TRASH && tasks.isEmpty()) {
-                            item {
-                                com.fabian.todolist.ui.components.EmptyTrashState()
+                            item(key = "empty_trash") {
+                                Box(modifier = Modifier.animateItem()) {
+                                    com.fabian.todolist.ui.components.EmptyTrashState()
+                                }
                             }
                         } else if (selectedCategory != com.fabian.todolist.data.SystemCategory.TRASH && tasks.isEmpty()) {
-                            item {
+                            item(key = "empty_tasks") {
                                 val hasActiveFilters = searchQuery.isNotBlank() ||
                                     selectedStatus != com.fabian.todolist.data.TaskStatus.ALL
-                                TaskEmptyState(
-                                    isFiltered = hasActiveFilters,
-                                    onClearFilters = {
-                                        viewModel.setSearchQuery("")
-                                        viewModel.setSelectedStatus(com.fabian.todolist.data.TaskStatus.ALL)
-                                        isSearchExpanded = false
-                                    },
-                                    onAddTask = { openNewTaskDialog(null) },
-                                    onOpenCategories = { scope.launch { drawerState.open() } },
-                                    onOpenStats = { showStatsDialog = true }
-                                )
+                                Box(modifier = Modifier.animateItem()) {
+                                    TaskEmptyState(
+                                        isFiltered = hasActiveFilters,
+                                        onClearFilters = {
+                                            viewModel.setSearchQuery("")
+                                            viewModel.setSelectedStatus(com.fabian.todolist.data.TaskStatus.ALL)
+                                            isSearchExpanded = false
+                                        },
+                                        onAddTask = { openNewTaskDialog(null) },
+                                        onOpenCategories = { scope.launch { drawerState.open() } },
+                                        onOpenStats = { showStatsDialog = true }
+                                    )
+                                }
                             }
                         }
 
@@ -612,8 +627,10 @@ fun TaskScreen(
                             groupOrder.forEach { groupKey ->
                                 val tasksInGroup = groupedTasks[groupKey] ?: emptyMap()
                                 if (tasksInGroup.isNotEmpty()) {
-                                    item {
-                                        com.fabian.todolist.ui.components.TaskGroupHeader(groupKey = groupKey)
+                                    item(key = "group_$groupKey") {
+                                        Box(modifier = Modifier.animateItem()) {
+                                            com.fabian.todolist.ui.components.TaskGroupHeader(groupKey = groupKey)
+                                        }
                                     }
 
                                     val priorityKeys = listOf(com.fabian.todolist.data.TaskPriority.CRITICAL, com.fabian.todolist.data.TaskPriority.HIGH, com.fabian.todolist.data.TaskPriority.MEDIUM, com.fabian.todolist.data.TaskPriority.LOW, com.fabian.todolist.data.TaskPriority.NONE)
@@ -685,7 +702,9 @@ fun TaskScreen(
                                                                     scope.launch {
                                                                         kotlinx.coroutines.delay(300)
                                                                         viewModel.deleteTask(task)
-                                                                        showUndoSnackbar(task)
+                                                                        if (!task.isDeleted) {
+                                                                            showUndoSnackbar(task)
+                                                                        }
                                                                     }
                                                                 }
                                                             },
@@ -774,7 +793,9 @@ fun TaskScreen(
                                                         scope.launch {
                                                             kotlinx.coroutines.delay(300)
                                                             viewModel.deleteTask(task)
-                                                            showUndoSnackbar(task)
+                                                            if (!task.isDeleted) {
+                                                                showUndoSnackbar(task)
+                                                            }
                                                         }
                                                     }
                                                 },
@@ -826,7 +847,9 @@ fun TaskScreen(
                         taskToDelete = task
                     } else {
                         viewModel.deleteTask(task)
-                        showUndoSnackbar(task)
+                        if (!task.isDeleted) {
+                            showUndoSnackbar(task)
+                        }
                     }
                 },
                 onAddTaskForDate = { dateMillis ->
@@ -924,8 +947,7 @@ fun TaskScreen(
                     onStatsClick = { showStatsDialog = true }
                 )
 
-                // Translucent backdrop covering remaining space on right
-                // Tapping this empty space DOES NOT close the menu, fulfilling user's quick access requirement!
+                // Translucent backdrop covering remaining space on right; tapping it closes the drawer.
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -952,14 +974,6 @@ fun TaskScreen(
             onSaveDark = { settingsViewModel.setThemeDark(it) },
             onSaveLang = { lang ->
                 settingsViewModel.setLanguageCode(lang)
-                var currentContext = context
-                while (currentContext is android.content.ContextWrapper) {
-                    if (currentContext is android.app.Activity) {
-                        currentContext.recreate()
-                        break
-                    }
-                    currentContext = currentContext.baseContext
-                }
             },
             viewModel = viewModel,
             settingsViewModel = settingsViewModel,
@@ -1028,7 +1042,9 @@ fun TaskScreen(
         onDismiss = { taskToDelete = null },
         onConfirm = { 
             viewModel.deleteTask(it)
-            showUndoSnackbar(it)
+            if (!it.isDeleted) {
+                showUndoSnackbar(it)
+            }
             taskToDelete = null
         }
     )
@@ -1038,7 +1054,10 @@ fun TaskScreen(
         onDismiss = { tasksToDeleteBatch = null },
         onConfirm = { tasks ->
             tasks.forEach { viewModel.deleteTask(it) }
-            showUndoBatchSnackbar(tasks)
+            val restorableTasks = tasks.filter { !it.isDeleted }
+            if (restorableTasks.isNotEmpty()) {
+                showUndoBatchSnackbar(restorableTasks)
+            }
             selectedTaskIds.clear()
             tasksToDeleteBatch = null
         }
@@ -1048,7 +1067,8 @@ fun TaskScreen(
         showDialog = showAddCategoryDialog,
         onDismiss = { showAddCategoryDialog = false },
         onConfirm = { settingsViewModel.addCategory(it) },
-        onConfirmWithCustomization = { name, color, icon -> settingsViewModel.addCategory(name, color, icon) }
+        onConfirmWithCustomization = { name, color, icon -> settingsViewModel.addCategory(name, color, icon) },
+        existingCategories = categories
     )
 
     if (showEmptyTrashDialog) {

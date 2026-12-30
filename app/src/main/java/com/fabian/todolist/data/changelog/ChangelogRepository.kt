@@ -25,10 +25,47 @@ data class ChangelogEntry(
 object ChangelogRepository {
     fun getEntries(): List<ChangelogEntry> = listOf(
         ChangelogEntry(
+            version = "2.2.0",
+            titleRes = R.string.changelog_v220_title,
+            date = "2026-12-30",
+            isCurrent = true,
+            changes = listOf(
+                ChangelogChange(ChangeCategory.NEW, R.string.changelog_v220_new_1),
+                ChangelogChange(ChangeCategory.NEW, R.string.changelog_v220_new_2),
+                ChangelogChange(ChangeCategory.IMPROVED, R.string.changelog_v220_imp_1),
+                ChangelogChange(ChangeCategory.IMPROVED, R.string.changelog_v220_imp_2),
+                ChangelogChange(ChangeCategory.IMPROVED, R.string.changelog_v220_imp_3)
+            )
+        ),
+        ChangelogEntry(
+            version = "2.1.2",
+            titleRes = R.string.changelog_v212_title,
+            date = "2026-12-30",
+            isCurrent = false,
+            changes = listOf(
+                ChangelogChange(ChangeCategory.IMPROVED, R.string.changelog_v212_imp_1),
+                ChangelogChange(ChangeCategory.IMPROVED, R.string.changelog_v212_imp_2)
+            )
+        ),
+        ChangelogEntry(
+            version = "2.1.1",
+            titleRes = R.string.changelog_v211_title,
+            date = "2026-12-30",
+            isCurrent = false,
+            changes = listOf(
+                ChangelogChange(ChangeCategory.FIXED, R.string.changelog_v211_fix_1),
+                ChangelogChange(ChangeCategory.FIXED, R.string.changelog_v211_fix_2),
+                ChangelogChange(ChangeCategory.FIXED, R.string.changelog_v211_fix_3),
+                ChangelogChange(ChangeCategory.FIXED, R.string.changelog_v211_fix_4),
+                ChangelogChange(ChangeCategory.FIXED, R.string.changelog_v211_fix_5),
+                ChangelogChange(ChangeCategory.FIXED, R.string.changelog_v211_fix_6)
+            )
+        ),
+        ChangelogEntry(
             version = "2.1.0",
             titleRes = R.string.changelog_v210_title,
             date = "2026-12-03",
-            isCurrent = true,
+            isCurrent = false,
             changes = listOf(
                 ChangelogChange(ChangeCategory.NEW, R.string.changelog_v210_new_1),
                 ChangelogChange(ChangeCategory.NEW, R.string.changelog_v210_new_2),

@@ -154,7 +154,7 @@
     <string name="completed_tasks">Erledigte Aufgaben</string>
     <string name="completed_tasks_label">Erledigt</string>
     <string name="confirm">Bestätigen</string>
-    <string name="confirm_delete_category">Kategorie \"%s\" und alle Aufgaben löschen?</string>
+    <string name="confirm_delete_category">Kategorie \"%s\" löschen? Vorhandene Aufgaben in dieser Kategorie werden nach Allgemein verschoben.</string>
     <string name="confirm_delete_task">Möchtest du diese Aufgabe wirklich löschen?</string>
     <string name="content_desc_add_tasks">Aufgaben hinzufügen</string>
     <string name="content_desc_alarm_trigger">Alarmstatus</string>
@@ -670,7 +670,7 @@
     <string name="about_feature_ai_detail">Automatische Aufteilung von Aufgaben in strukturierte, intuitive Schritte.</string>
     <string name="about_feature_ai_badge">Gemini KI</string>
     <string name="about_feature_design_detail">Anpassungsfähige Oberfläche mit dynamischen Farben, Dunkelmodus und flüssigen Animationen.</string>
-    <string name="about_signal_native">100% Android Nativ</string>
+    <string name="about_signal_native" formatted="false">100% Android Nativ</string>
     <string name="date_format_dmy_desc">Tag / Monat / Jahr (z. B. 30/05/26)</string>
     <string name="date_format_mdy_desc">Monat / Tag / Jahr (z. B. 05/30/26)</string>
     <string name="date_format_ymd_desc">Jahr / Monat / Tag (z. B. 26/05/30)</string>
@@ -693,4 +693,18 @@
         <item>Klarer Kopf, produktiver Tag. Neue Aufgabe hinzufügen.</item>
         <item>Wie laufen deine Ziele? Füge ein Tagesziel hinzu.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Weiter</string>
+    <string name="backup_password_empty_error">Bitte geben Sie ein Passwort ein</string>
+    <string name="backup_password_export_desc">Geben Sie ein Passwort ein, um diese Sicherungsdatei vor dem Speichern zu verschlüsseln. Bewahren Sie es sicher auf, da es nicht wiederhergestellt werden kann.</string>
+    <string name="backup_password_hint">Passwort</string>
+    <string name="backup_password_import_desc">Diese Sicherungsdatei ist verschlüsselt. Geben Sie das beim Export verwendete Passwort ein.</string>
+    <string name="backup_password_title">Sicherungspasswort</string>
+    <string name="backup_password_wrong_error">Falsches Passwort oder beschädigte Datei</string>
+    <string name="category_error_duplicate">Eine Kategorie mit diesem Namen existiert bereits.</string>
+    <string name="category_error_empty">Bitte geben Sie einen Kategorienamen ein.</string>
+    <string name="category_error_reserved">Dieser Name ist vom System reserviert.</string>
+    <string name="clear_filters_action">Filter zurücksetzen</string>
+    <string name="confirm_delete_category_title">Kategorie löschen</string>
+    <string name="empty_state_filtered_desc">Setzen Sie die aktive Suche oder den Statusfilter zurück, um Ihre Aufgaben wieder anzuzeigen.</string>
+    <string name="empty_state_filtered_title">Keine passenden Aufgaben</string>
 </resources>

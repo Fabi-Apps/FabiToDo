@@ -52,7 +52,7 @@ import com.fabian.todolist.R
 import com.fabian.todolist.ui.TaskViewModel
 import com.fabian.todolist.ui.SettingsViewModel
 
-    private fun triggerTestNotification(context: Context, soundEnabled: Boolean, vibrateEnabled: Boolean) {
+    private fun triggerTestNotification(context: Context, soundEnabled: Boolean, vibrateEnabled: Boolean): Boolean {
         val channelId = com.fabian.todolist.util.NotificationChannelManager.getReminderChannelId(context, soundEnabled)
 
         val intent = Intent(context, MainActivity::class.java).apply {
@@ -84,7 +84,7 @@ import com.fabian.todolist.ui.SettingsViewModel
             notificationBuilder.setVibrate(null)
         }
 
-        com.fabian.todolist.util.NotificationChannelManager.notifySafely(context, -99, notificationBuilder.build())
+        return com.fabian.todolist.util.NotificationChannelManager.notifySafely(context, -99, notificationBuilder.build())
     }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,15 +105,21 @@ fun NotificationsSettingsDialog(
 
             var hasPermission by remember {
                 mutableStateOf(
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        androidx.core.content.ContextCompat.checkSelfPermission(
-                            context,
-                            android.Manifest.permission.POST_NOTIFICATIONS
-                        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-                    } else {
-                        true
-                    }
+                    com.fabian.todolist.util.NotificationChannelManager.hasNotificationPermission(context)
                 )
+            }
+
+            val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+            DisposableEffect(lifecycleOwner, context) {
+                val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+                    if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                        hasPermission = com.fabian.todolist.util.NotificationChannelManager.hasNotificationPermission(context)
+                    }
+                }
+                lifecycleOwner.lifecycle.addObserver(observer)
+                onDispose {
+                    lifecycleOwner.lifecycle.removeObserver(observer)
+                }
             }
 
             val launcher = rememberLauncherForActivityResult(
@@ -265,8 +271,12 @@ fun NotificationsSettingsDialog(
                                         if (!globalNotificationsEnabled) {
                                             Toast.makeText(context, context.getString(R.string.toast_test_notification_req), Toast.LENGTH_SHORT).show()
                                         } else {
-                                            triggerTestNotification(context, notificationsSoundEnabled, notificationsVibrateEnabled)
-                                            Toast.makeText(context, context.getString(R.string.toast_test_notification_sent), Toast.LENGTH_SHORT).show()
+                                            val sent = triggerTestNotification(context, notificationsSoundEnabled, notificationsVibrateEnabled)
+                                            if (sent) {
+                                                Toast.makeText(context, context.getString(R.string.toast_test_notification_sent), Toast.LENGTH_SHORT).show()
+                                            } else {
+                                                Toast.makeText(context, context.getString(R.string.toast_permission_denied), Toast.LENGTH_LONG).show()
+                                            }
                                         }
                                     },
                                     shape = RoundedCornerShape(14.dp),

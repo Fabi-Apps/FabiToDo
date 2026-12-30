@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.platform.LocalContext
@@ -48,38 +49,55 @@ fun TaskCheckbox(
     val interactionSource = remember { MutableInteractionSource() }
     val displayChecked = if (isSelectionModeActive) isSelected else isCompleted
     
+    val containerBg by animateColorAsState(
+        targetValue = if (displayChecked) {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        },
+        animationSpec = tween(durationMillis = 200),
+        label = "CheckboxBgColor"
+    )
+    val iconTint by animateColorAsState(
+        targetValue = if (displayChecked) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.outline
+        },
+        animationSpec = tween(durationMillis = 200),
+        label = "CheckboxTintColor"
+    )
+    val scale by animateFloatAsState(
+        targetValue = if (displayChecked) 1.12f else 1.0f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
+        label = "ScaleCircle"
+    )
+
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(48.dp)
             .clip(CircleShape)
-            .background(
-                if (displayChecked) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-            )
+            .background(containerBg)
             .clickable(
                 interactionSource = interactionSource,
                 indication = ripple(bounded = false, radius = 24.dp)
             ) { onToggleComplete() }
             .testTag("checkbox_$taskId")
     ) {
-        val scale by animateFloatAsState(
-            targetValue = if (displayChecked) 1.15f else 1.0f,
-            animationSpec = spring(dampingRatio = 0.5f),
-            label = "ScaleCircle"
-        )
-
         Icon(
             imageVector = if (displayChecked)
                 Icons.Filled.CheckCircle
             else
                 Icons.Outlined.RadioButtonUnchecked,
             contentDescription = stringResource(R.string.mark_as_completed),
-            tint = if (displayChecked)
-                MaterialTheme.colorScheme.primary
-            else
-                MaterialTheme.colorScheme.outline,
-            modifier = Modifier.size((28.toFloat() * scale).dp)
+            tint = iconTint,
+            modifier = Modifier
+                .size(28.dp)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
         )
     }
 }

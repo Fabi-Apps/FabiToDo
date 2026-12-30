@@ -154,7 +154,11 @@
     <string name="completed_tasks">Tareas completadas</string>
     <string name="completed_tasks_label">Completadas</string>
     <string name="confirm">Confirmar</string>
-    <string name="confirm_delete_category">¿Eliminar la categoría \"%s\" y todas sus tareas?</string>
+    <string name="confirm_delete_category">¿Eliminar la categoría \"%s\"? Las tareas de esta categoría se moverán a General.</string>
+    <string name="confirm_delete_category_title">Eliminar categoría</string>
+    <string name="category_error_empty">Introduce un nombre para la categoría.</string>
+    <string name="category_error_reserved">Este nombre está reservado por el sistema.</string>
+    <string name="category_error_duplicate">Ya existe una categoría con este nombre.</string>
     <string name="confirm_delete_task">¿Estás seguro de que deseas eliminar esta tarea?</string>
     <string name="content_desc_add_tasks">Añadir tareas</string>
     <string name="content_desc_alarm_trigger">Estado de la alarma</string>
@@ -670,7 +674,7 @@
     <string name="about_feature_ai_detail">Desglose automático de tareas en pasos estructurados e intuitivos.</string>
     <string name="about_feature_ai_badge">IA Gemini</string>
     <string name="about_feature_design_detail">Interfaz adaptable con colores dinámicos, modo oscuro y animaciones fluidas.</string>
-    <string name="about_signal_native">100% Android Nativo</string>
+    <string name="about_signal_native" formatted="false">100% Android Nativo</string>
     <string name="date_format_dmy_desc">Día / Mes / Año (Ej: 30/05/26)</string>
     <string name="date_format_mdy_desc">Mes / Día / Año (Ej: 05/30/26)</string>
     <string name="date_format_ymd_desc">Año / Mes / Día (Ej: 26/05/30)</string>

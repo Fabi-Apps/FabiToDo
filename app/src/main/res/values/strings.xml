@@ -158,7 +158,11 @@
     <string name="completed_tasks">Completed Tasks</string>
     <string name="completed_tasks_label">Completed</string>
     <string name="confirm">Confirm</string>
-    <string name="confirm_delete_category">Delete category \"%s\" and all its tasks?</string>
+    <string name="confirm_delete_category">Delete category \"%s\"? Existing tasks in this category will be moved to General.</string>
+    <string name="confirm_delete_category_title">Delete category</string>
+    <string name="category_error_empty">Please enter a category name.</string>
+    <string name="category_error_reserved">This name is reserved by the system.</string>
+    <string name="category_error_duplicate">A category with this name already exists.</string>
     <string name="confirm_delete_task">Are you sure you want to delete this task?</string>
     <string name="content_desc_add_tasks">Add tasks</string>
     <string name="content_desc_alarm_trigger">Alarm status</string>
@@ -678,7 +682,7 @@
     <string name="about_feature_design_role" translatable="false">Jetpack Compose Expressive</string>
     <string name="about_feature_design_detail">Adaptive interface with dynamic colors, dark mode and smooth animations.</string>
     <string name="about_feature_design_badge" translatable="false">Material 3</string>
-    <string name="about_signal_native">100% Android Native</string>
+    <string name="about_signal_native" formatted="false">100% Android Native</string>
     <string name="about_signal_compose" translatable="false">Jetpack Compose</string>
     <string name="about_signal_cloud" translatable="false">Google Cloud</string>
     <string name="date_format_dmy_desc">Day / Month / Year (e.g. 30/05/26)</string>

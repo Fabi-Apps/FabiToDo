@@ -157,7 +157,7 @@
     <string name="completed_tasks">Ukończone zadania</string>
     <string name="completed_tasks_label">Ukończone</string>
     <string name="confirm">Potwierdź</string>
-    <string name="confirm_delete_category">Usunąć kategorię \"%s\" wraz ze wszystkimi zadaniami?</string>
+    <string name="confirm_delete_category">Usunąć kategorię \"%s\"? Istniejące zadania w tej kategorii zostaną przeniesione do Ogólne.</string>
     <string name="confirm_delete_task">Czy na pewno chcesz usunąć to zadanie?</string>
     <string name="content_desc_add_tasks">Dodaj zadania</string>
     <string name="content_desc_alarm_trigger">Stan alarmu</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">Automatyczne dzielenie zadań na uporządkowane, intuicyjne kroki.</string>
     <string name="about_feature_ai_badge">Gemini AI</string>
     <string name="about_feature_design_detail">Adaptacyjny interfejs z dynamicznymi kolorami, trybem ciemnym i płynnymi animacjami.</string>
-    <string name="about_signal_native">W 100% natywny Android</string>
+    <string name="about_signal_native" formatted="false">W 100% natywny Android</string>
     <string name="date_format_dmy_desc">Dzień / Miesiąc / Rok (np. 30/05/26)</string>
     <string name="date_format_mdy_desc">Miesiąc / Dzień / Rok (np. 05/30/26)</string>
     <string name="date_format_ymd_desc">Rok / Miesiąc / Dzień (np. 26/05/30)</string>
@@ -696,4 +696,18 @@
         <item>Czysty umysł, produktywny dzień. Dodaj nowe zadanie.</item>
         <item>Jak idą Twoje cele? Dodaj codzienne zadanie.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Kontynuuj</string>
+    <string name="backup_password_empty_error">Wprowadź hasło</string>
+    <string name="backup_password_export_desc">Wprowadź hasło, aby zaszyfrować ten plik kopii zapasowej przed zapisaniem. Przechowuj je w bezpiecznym miejscu, ponieważ nie można go odzyskać.</string>
+    <string name="backup_password_hint">Hasło</string>
+    <string name="backup_password_import_desc">Ten plik kopii zapasowej jest zaszyfrowany. Wprowadź hasło użyte podczas eksportowania.</string>
+    <string name="backup_password_title">Hasło kopii zapasowej</string>
+    <string name="backup_password_wrong_error">Nieprawidłowe hasło lub uszkodzony plik</string>
+    <string name="category_error_duplicate">Kategoria o tej nazwie już istnieje.</string>
+    <string name="category_error_empty">Wprowadź nazwę kategorii.</string>
+    <string name="category_error_reserved">Ta nazwa jest zarezerwowana przez system.</string>
+    <string name="clear_filters_action">Wyczyść filtry</string>
+    <string name="confirm_delete_category_title">Usuń kategorię</string>
+    <string name="empty_state_filtered_desc">Wyczyść aktywne wyszukiwanie lub filtr stanu, aby ponownie wyświetlić swoje zadania.</string>
+    <string name="empty_state_filtered_title">Brak pasujących zadań</string>
 </resources>

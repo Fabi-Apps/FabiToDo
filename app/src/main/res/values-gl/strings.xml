@@ -157,7 +157,7 @@
     <string name="completed_tasks">Tarefas completadas</string>
     <string name="completed_tasks_label">Completadas</string>
     <string name="confirm">Confirmar</string>
-    <string name="confirm_delete_category">Queres eliminar a categoría \"%s\" e todas as súas tarefas?</string>
+    <string name="confirm_delete_category">Queres eliminar a categoría \"%s\"? As tarefas existentes desta categoría moveranse a Xeral.</string>
     <string name="confirm_delete_task">Seguro que queres eliminar esta tarefa?</string>
     <string name="content_desc_add_tasks">Engadir tarefas</string>
     <string name="content_desc_alarm_trigger">Estado da alarma</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">Descomposición automática das tarefas en pasos estruturados e intuitivos.</string>
     <string name="about_feature_ai_badge">IA de Gemini</string>
     <string name="about_feature_design_detail">Interfaz adaptativa con cores dinámicos, modo escuro e animacións fluídas.</string>
-    <string name="about_signal_native">100% nativo de Android</string>
+    <string name="about_signal_native" formatted="false">100% nativo de Android</string>
     <string name="date_format_dmy_desc">Día / Mes / Ano (p. ex. 30/05/26)</string>
     <string name="date_format_mdy_desc">Mes / Día / Ano (p. ex. 05/30/26)</string>
     <string name="date_format_ymd_desc">Ano / Mes / Día (p. ex. 26/05/30)</string>
@@ -694,4 +694,18 @@
         <item>Mente clara, día produtivo. Engade unha tarefa nova.</item>
         <item>Como van os teus obxectivos? Engade unha tarefa diaria.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Continuar</string>
+    <string name="backup_password_empty_error">Introduce un contrasinal</string>
+    <string name="backup_password_export_desc">Introduce un contrasinal para cifrar este ficheiro de copia de seguranza antes de gardalo. Gárdao nun lugar seguro, xa que non se pode recuperar.</string>
+    <string name="backup_password_hint">Contrasinal</string>
+    <string name="backup_password_import_desc">Este ficheiro de copia de seguranza está cifrado. Introduce o contrasinal empregado ao exportalo.</string>
+    <string name="backup_password_title">Contrasinal da copia de seguranza</string>
+    <string name="backup_password_wrong_error">Contrasinal incorrecto ou ficheiro danado</string>
+    <string name="category_error_duplicate">Xa existe unha categoría con este nome.</string>
+    <string name="category_error_empty">Introduce un nome de categoría.</string>
+    <string name="category_error_reserved">Este nome está reservado polo sistema.</string>
+    <string name="clear_filters_action">Limpar filtros</string>
+    <string name="confirm_delete_category_title">Eliminar categoría</string>
+    <string name="empty_state_filtered_desc">Proba a limpar a busca ou o filtro activo para volver ver as túas tarefas.</string>
+    <string name="empty_state_filtered_title">Non hai tarefas coincidentes</string>
 </resources>

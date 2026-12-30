@@ -380,7 +380,7 @@ fun UpdatesSettingsDialog(
 
                     SettingsExpressiveItem(
                         title = stringResource(R.string.updates_view_releases_btn),
-                        subtitle = "github.com/fabianfamr/FabiToDo/releases",
+                        subtitle = "github.com/Fabi-Apps/FabiToDo/releases",
                         icon = Icons.AutoMirrored.Rounded.OpenInNew,
                         iconContainerColor = MaterialTheme.colorScheme.secondary,
                         shape = expressiveItemShape(index = 2, count = 3),

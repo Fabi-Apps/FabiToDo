@@ -773,7 +773,7 @@ private fun CalendarTaskItemCard(
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
-                            text = task.category,
+                            text = com.fabian.todolist.util.getLocalizedCategoryName(task.category),
                             color = categoryColor,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,

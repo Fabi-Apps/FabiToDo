@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.automirrored.filled.*
-import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,6 +21,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -80,6 +80,38 @@ fun TaskDetailedRow(
         targetValue = if (isExpanded) 6.dp else 2.dp,
         animationSpec = spring(stiffness = Spring.StiffnessLow, dampingRatio = 0.75f),
         label = "CardElevation"
+    )
+
+    val cardBorderColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> MaterialTheme.colorScheme.primary
+            isExpanded -> MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+            else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)
+        },
+        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+        label = "CardBorderColor"
+    )
+
+    val cardBorderWidth by animateDpAsState(
+        targetValue = when {
+            isSelected -> 2.dp
+            isExpanded -> 1.5.dp
+            else -> 1.dp
+        },
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "CardBorderWidth"
+    )
+
+    val cardScale by animateFloatAsState(
+        targetValue = if (isSelected) 0.985f else 1f,
+        animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium),
+        label = "CardSelectionScale"
+    )
+
+    val rowBottomPadding by animateDpAsState(
+        targetValue = if (isExpanded) 4.dp else 16.dp,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "RowBottomPadding"
     )
 
     val dismissState = rememberSwipeToDismissBoxState(
@@ -151,16 +183,14 @@ fun TaskDetailedRow(
                 modifier = modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .graphicsLayer {
+                        scaleX = cardScale
+                        scaleY = cardScale
+                    }
                     .testTag("task_item_${task.id}"),
                 colors = CardDefaults.cardColors(containerColor = cardBgColor),
                 elevation = CardDefaults.cardElevation(defaultElevation = cardElevation),
-                border = if (isSelected) {
-                    BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-                } else if (isExpanded) {
-                    BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
-                } else {
-                    BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
-                },
+                border = BorderStroke(cardBorderWidth, cardBorderColor),
                 shape = RoundedCornerShape(18.dp)
             ) {
                 Column(
@@ -183,7 +213,7 @@ fun TaskDetailedRow(
                                     }
                                 }
                             )
-                            .padding(top = 16.dp, bottom = if(isExpanded) 4.dp else 16.dp, start = 20.dp, end = 20.dp),
+                            .padding(top = 16.dp, bottom = rowBottomPadding, start = 20.dp, end = 20.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         val priorityColor = when (task.priority) {
@@ -194,16 +224,21 @@ fun TaskDetailedRow(
                             else -> Color.Transparent
                         }
 
-                        if (priorityColor != Color.Transparent && !task.isCompleted) {
-                            Box(
-                                modifier = Modifier
-                                    .width(5.dp)
-                                    .height(38.dp)
-                                    .clip(RoundedCornerShape(3.dp))
-                                    .background(priorityColor)
-                                    .align(Alignment.CenterVertically)
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
+                        AnimatedVisibility(
+                            visible = priorityColor != Color.Transparent && !task.isCompleted,
+                            enter = fadeIn(tween(200)) + expandHorizontally(spring(stiffness = Spring.StiffnessMedium)),
+                            exit = fadeOut(tween(180)) + shrinkHorizontally(spring(stiffness = Spring.StiffnessMedium))
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .width(5.dp)
+                                        .height(38.dp)
+                                        .clip(RoundedCornerShape(3.dp))
+                                        .background(priorityColor)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                            }
                         }
 
                         com.fabian.todolist.ui.components.TaskCheckbox(

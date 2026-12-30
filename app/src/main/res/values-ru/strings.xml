@@ -157,7 +157,7 @@
     <string name="completed_tasks">Выполненные задачи</string>
     <string name="completed_tasks_label">Выполнено</string>
     <string name="confirm">Подтвердить</string>
-    <string name="confirm_delete_category">Удалить категорию «%s» и все её задачи?</string>
+    <string name="confirm_delete_category">Удалить категорию «%s»? Существующие задачи в этой категории будут перемещены в «Общее».</string>
     <string name="confirm_delete_task">Вы уверены, что хотите удалить эту задачу?</string>
     <string name="content_desc_add_tasks">Добавить задачи</string>
     <string name="content_desc_alarm_trigger">Состояние напоминания</string>
@@ -667,7 +667,7 @@
     <string name="about_feature_ai_detail">Автоматическое разбиение задач на структурированные, понятные шаги.</string>
     <string name="about_feature_ai_badge">Gemini AI</string>
     <string name="about_feature_design_detail">Адаптивный интерфейс с динамическими цветами, тёмной темой и плавными анимациями.</string>
-    <string name="about_signal_native">100% нативный Android</string>
+    <string name="about_signal_native" formatted="false">100% нативный Android</string>
     <string name="date_format_dmy_desc">День / Месяц / Год (напр. 30/05/26)</string>
     <string name="date_format_mdy_desc">Месяц / День / Год (напр. 05/30/26)</string>
     <string name="date_format_ymd_desc">Год / Месяц / День (напр. 26/05/30)</string>
@@ -692,4 +692,18 @@
         <item>Ясная голова — продуктивный день. Добавьте новую задачу.</item>
         <item>Как продвигаются ваши цели? Добавьте задачу на сегодня.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Продолжить</string>
+    <string name="backup_password_empty_error">Введите пароль</string>
+    <string name="backup_password_export_desc">Введите пароль для шифрования файла резервной копии перед сохранением. Храните его в надёжном месте — восстановить его невозможно.</string>
+    <string name="backup_password_hint">Пароль</string>
+    <string name="backup_password_import_desc">Этот файл резервной копии зашифрован. Введите пароль, использованный при экспорте.</string>
+    <string name="backup_password_title">Пароль резервной копии</string>
+    <string name="backup_password_wrong_error">Неверный пароль или повреждённый файл</string>
+    <string name="category_error_duplicate">Категория с таким названием уже существует.</string>
+    <string name="category_error_empty">Введите название категории.</string>
+    <string name="category_error_reserved">Это название зарезервировано системой.</string>
+    <string name="clear_filters_action">Сбросить фильтры</string>
+    <string name="confirm_delete_category_title">Удалить категорию</string>
+    <string name="empty_state_filtered_desc">Попробуйте очистить поиск или активный фильтр, чтобы снова увидеть задачи.</string>
+    <string name="empty_state_filtered_title">Нет подходящих задач</string>
 </resources>

@@ -405,4 +405,39 @@
     <string name="changelog_v210_new_1">Added a FabiPlayer-inspired Pixel Material 3 Expressive entrance animation with morphing geometric shapes and radial reveal.</string>
     <string name="changelog_v210_new_2">Added QuickConfig, a four-step initial setup flow covering profile, Google account or local mode, appearance, language, alerts, and updates.</string>
     <string name="changelog_v210_imp_1">Added direct access to QuickConfig from System &amp; Updates in Settings and deferred automatic sign-in prompts until setup finishes.</string>
+
+    <string name="changelog_v211_title">Stability &amp; Sync Fixes</string>
+    <string name="changelog_v211_fix_1">Improved cloud synchronization to preserve timestamps on deleted tasks, upload pending settings changes reliably, and avoid recreating renamed categories.</string>
+    <string name="changelog_v211_fix_2">Fixed recurring task reminders to preserve the configured advance alert time and keep due dates aligned with the scheduled hour.</string>
+    <string name="changelog_v211_fix_3">Fixed backup imports so malformed fields are skipped safely and active reminders are rescheduled automatically after restoring.</string>
+    <string name="changelog_v211_fix_4">Fixed completed-task filtering inside lists and categories, locale-independent weekly grouping, and undo messages for permanently deleted tasks in Trash.</string>
+    <string name="changelog_v211_fix_5">Improved category validation across dialogs, preserved accurate icon catalog counts, and clarified the category deletion confirmation dialog.</string>
+    <string name="changelog_v211_fix_6">Refreshed notification permission status on return to the app, validated test notification delivery, and added error feedback for backup export and missing browsers.</string>
+
+    <string name="changelog_v212_title">Repository Update &amp; Project Cleanup</string>
+    <string name="changelog_v212_imp_1">Updated the update checker, releases link, and credits links to point to github.com/Fabi-Apps/FabiToDo.</string>
+    <string name="changelog_v212_imp_2">Removed unused web wrapper files from the project root to keep the Android repository clean.</string>
+
+    <string name="auto_backup_title">Automatic local backup</string>
+    <string name="auto_backup_subtitle">Save periodic backups to a folder on this device</string>
+    <string name="auto_backup_folder_label">Destination folder</string>
+    <string name="auto_backup_no_folder">No folder selected</string>
+    <string name="auto_backup_change_folder">Change</string>
+    <string name="auto_backup_folder_saved">Backup folder saved.</string>
+    <string name="auto_backup_frequency_label">Frequency</string>
+    <string name="auto_backup_daily">Daily</string>
+    <string name="auto_backup_weekly">Weekly</string>
+    <string name="auto_backup_last_run">Last backup: %1$s</string>
+    <string name="auto_backup_last_never">No automatic backup completed yet</string>
+    <string name="auto_backup_run_now">Back up now</string>
+    <string name="auto_backup_success_toast">Automatic backup saved successfully.</string>
+    <string name="auto_backup_permission_error">Folder access expired. Please select the folder again.</string>
+    <string name="auto_backup_error">Could not save the automatic backup. Check available space and permissions.</string>
+
+    <string name="changelog_v220_title">Automatic Backups, Translations &amp; Motion Polish</string>
+    <string name="changelog_v220_new_1">Added periodic automatic local backups (daily or weekly) to a user-selected folder, keeping the 5 most recent copies.</string>
+    <string name="changelog_v220_new_2">Added clear inline validation messages when creating or editing categories with empty, duplicate, or reserved names.</string>
+    <string name="changelog_v220_imp_1">Completed missing translations and aligned category deletion wording across all 14 additional languages.</string>
+    <string name="changelog_v220_imp_2">Refined animations across task cards, checkboxes, priority bars, category dialogs, and list headers for smoother interaction.</string>
+    <string name="changelog_v220_imp_3">Updated README documentation to reflect all 16 languages and tightened release signing checks in CI for tagged versions.</string>
 </resources>

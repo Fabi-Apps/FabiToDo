@@ -157,7 +157,7 @@
     <string name="completed_tasks">Tamamlanan Görevler</string>
     <string name="completed_tasks_label">Tamamlandı</string>
     <string name="confirm">Onayla</string>
-    <string name="confirm_delete_category">\"%s\" kategorisi ve tüm görevleri silinsin mi?</string>
+    <string name="confirm_delete_category">\"%s\" kategorisi silinsin mi? Bu kategorideki mevcut görevler Genel kategorisine taşınacak.</string>
     <string name="confirm_delete_task">Bu görevi silmek istediğinizden emin misiniz?</string>
     <string name="content_desc_add_tasks">Görev ekle</string>
     <string name="content_desc_alarm_trigger">Alarm durumu</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">Görevlerin yapılandırılmış, sezgisel adımlara otomatik bölünmesi.</string>
     <string name="about_feature_ai_badge">Gemini AI</string>
     <string name="about_feature_design_detail">Dinamik renkler, koyu mod ve akıcı animasyonlarla uyum sağlayan arayüz.</string>
-    <string name="about_signal_native">%100 Yerel Android</string>
+    <string name="about_signal_native" formatted="false">%100 Yerel Android</string>
     <string name="date_format_dmy_desc">Gün / Ay / Yıl (örn. 30/05/26)</string>
     <string name="date_format_mdy_desc">Ay / Gün / Yıl (örn. 05/30/26)</string>
     <string name="date_format_ymd_desc">Yıl / Ay / Gün (örn. 26/05/30)</string>
@@ -694,4 +694,18 @@
         <item>Zihin berrak, gün verimli. Yeni bir görev ekleyin.</item>
         <item>Hedefleriniz nasıl gidiyor? Günlük bir görev ekleyin.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Devam et</string>
+    <string name="backup_password_empty_error">Lütfen bir parola girin</string>
+    <string name="backup_password_export_desc">Kaydetmeden önce bu yedekleme dosyasını şifrelemek için bir parola girin. Kurtarılamayacağı için güvenli bir yerde saklayın.</string>
+    <string name="backup_password_hint">Parola</string>
+    <string name="backup_password_import_desc">Bu yedekleme dosyası şifrelenmiştir. Dışa aktarırken kullandığınız parolayı girin.</string>
+    <string name="backup_password_title">Yedekleme Parolası</string>
+    <string name="backup_password_wrong_error">Hatalı parola veya bozuk dosya</string>
+    <string name="category_error_duplicate">Bu ada sahip bir kategori zaten var.</string>
+    <string name="category_error_empty">Lütfen bir kategori adı girin.</string>
+    <string name="category_error_reserved">Bu ad sistem tarafından ayrılmıştır.</string>
+    <string name="clear_filters_action">Filtreleri temizle</string>
+    <string name="confirm_delete_category_title">Kategoriyi sil</string>
+    <string name="empty_state_filtered_desc">Görevlerinizi tekrar görmek için etkin aramayı veya durum filtresini temizlemeyi deneyin.</string>
+    <string name="empty_state_filtered_title">Eşleşen görev yok</string>
 </resources>

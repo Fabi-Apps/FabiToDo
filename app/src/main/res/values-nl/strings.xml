@@ -157,7 +157,7 @@
     <string name="completed_tasks">Voltooide taken</string>
     <string name="completed_tasks_label">Voltooid</string>
     <string name="confirm">Bevestigen</string>
-    <string name="confirm_delete_category">Categorie \"%s\" en alle bijbehorende taken verwijderen?</string>
+    <string name="confirm_delete_category">Categorie \"%s\" verwijderen? Bestaande taken in deze categorie worden verplaatst naar Algemeen.</string>
     <string name="confirm_delete_task">Weet je zeker dat je deze taak wilt verwijderen?</string>
     <string name="content_desc_add_tasks">Taken toevoegen</string>
     <string name="content_desc_alarm_trigger">Alarmstatus</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">Automatische opsplitsing van taken in gestructureerde, intuïtieve stappen.</string>
     <string name="about_feature_ai_badge">Gemini AI</string>
     <string name="about_feature_design_detail">Adaptieve interface met dynamische kleuren, donkermodus en vloeiende animaties.</string>
-    <string name="about_signal_native">100% Android-native</string>
+    <string name="about_signal_native" formatted="false">100% Android-native</string>
     <string name="date_format_dmy_desc">Dag / maand / jaar (bijv. 30/05/26)</string>
     <string name="date_format_mdy_desc">Maand / dag / jaar (bijv. 05/30/26)</string>
     <string name="date_format_ymd_desc">Jaar / maand / dag (bijv. 26/05/30)</string>
@@ -694,4 +694,18 @@
         <item>Helder hoofd, productieve dag. Voeg een nieuwe taak toe.</item>
         <item>Hoe gaat het met je doelen? Voeg een dagelijkse taak toe.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Doorgaan</string>
+    <string name="backup_password_empty_error">Voer een wachtwoord in</string>
+    <string name="backup_password_export_desc">Voer een wachtwoord in om dit back-upbestand te versleutelen voordat u het opslaat. Bewaar het op een veilige plek, want het kan niet worden hersteld.</string>
+    <string name="backup_password_hint">Wachtwoord</string>
+    <string name="backup_password_import_desc">Dit back-upbestand is versleuteld. Voer het wachtwoord in dat bij het exporteren is gebruikt.</string>
+    <string name="backup_password_title">Back-upwachtwoord</string>
+    <string name="backup_password_wrong_error">Onjuist wachtwoord of beschadigd bestand</string>
+    <string name="category_error_duplicate">Er bestaat al een categorie met deze naam.</string>
+    <string name="category_error_empty">Voer een categorienaam in.</string>
+    <string name="category_error_reserved">Deze naam is gereserveerd door het systeem.</string>
+    <string name="clear_filters_action">Filters wissen</string>
+    <string name="confirm_delete_category_title">Categorie verwijderen</string>
+    <string name="empty_state_filtered_desc">Wis de actieve zoekopdracht of het statusfilter om uw taken opnieuw te bekijken.</string>
+    <string name="empty_state_filtered_title">Geen overeenkomende taken</string>
 </resources>

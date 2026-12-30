@@ -80,6 +80,12 @@ jobs:
       - name: Restaurar Keystore Fijo
         run: |
           mkdir -p app
+          IS_TAG="${{ startsWith(github.ref, 'refs/tags/') }}"
+          HAS_PROD_KEYSTORE="${{ secrets.CI_KEYSTORE_BASE64 != '' && secrets.CI_STORE_PASSWORD != '' && secrets.CI_KEY_ALIAS != '' && secrets.CI_KEY_PASSWORD != '' }}"
+          if [ "$IS_TAG" = "true" ] && [ "$HAS_PROD_KEYSTORE" != "true" ]; then
+            echo "::error::Faltan secretos de firma de producción (CI_KEYSTORE_BASE64, CI_STORE_PASSWORD, CI_KEY_ALIAS, CI_KEY_PASSWORD) para publicar una versión etiquetada."
+            exit 1
+          fi
           if [ -n "${{ secrets.CI_KEYSTORE_BASE64 }}" ]; then
             echo "Restaurando keystore desde secreto CI_KEYSTORE_BASE64..."
             echo "${{ secrets.CI_KEYSTORE_BASE64 }}" | base64 -d > app/keystore.jks
@@ -90,7 +96,7 @@ jobs:
           elif [ -f "debug.keystore" ]; then
             cp debug.keystore app/keystore.jks
           else
-            echo "No keystore found, generating a temporary one..."
+            echo "No keystore found, generating a temporary one for non-tagged build..."
             keytool -genkey -v -keystore app/keystore.jks -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
 
@@ -153,7 +159,7 @@ jobs:
             Commit: ${{ github.sha }}
           draft: false
           prerelease: false
-          overwrite: true
+          overwrite: ${{ !startsWith(github.ref, 'refs/tags/') }}
           fail_on_unmatched_files: false
           files: |
             release_assets/*

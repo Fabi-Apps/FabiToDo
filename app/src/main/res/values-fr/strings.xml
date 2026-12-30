@@ -154,7 +154,7 @@
     <string name="completed_tasks">Tâches terminées</string>
     <string name="completed_tasks_label">Terminées</string>
     <string name="confirm">Confirmer</string>
-    <string name="confirm_delete_category">Supprimer la catégorie \"%s\" et toutes ses tâches ?</string>
+    <string name="confirm_delete_category">Supprimer la catégorie \"%s\" ? Les tâches existantes de cette catégorie seront déplacées vers Général.</string>
     <string name="confirm_delete_task">Voulez-vous vraiment supprimer cette tâche ?</string>
     <string name="content_desc_add_tasks">Ajouter des tâches</string>
     <string name="content_desc_alarm_trigger">État de l\'alarme</string>
@@ -670,7 +670,7 @@
     <string name="about_feature_ai_detail">Décomposition automatique des tâches en étapes structurées et intuitives.</string>
     <string name="about_feature_ai_badge">IA Gemini</string>
     <string name="about_feature_design_detail">Interface adaptative avec couleurs dynamiques, mode sombre et animations fluides.</string>
-    <string name="about_signal_native">100% Android Natif</string>
+    <string name="about_signal_native" formatted="false">100% Android Natif</string>
     <string name="date_format_dmy_desc">Jour / Mois / Année (ex. 30/05/26)</string>
     <string name="date_format_mdy_desc">Mois / Jour / Année (ex. 05/30/26)</string>
     <string name="date_format_ymd_desc">Année / Mois / Jour (ex. 26/05/30)</string>
@@ -693,4 +693,18 @@
         <item>Esprit clair, journée productive. Ajoute une tâche.</item>
         <item>Où en sont tes objectifs ? Ajoute une tâche quotidienne.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Continuer</string>
+    <string name="backup_password_empty_error">Veuillez saisir un mot de passe</string>
+    <string name="backup_password_export_desc">Saisissez un mot de passe pour chiffrer ce fichier de sauvegarde avant de l\'enregistrer. Conservez-le en lieu sûr, car il ne pourra pas être récupéré.</string>
+    <string name="backup_password_hint">Mot de passe</string>
+    <string name="backup_password_import_desc">Ce fichier de sauvegarde est chiffré. Saisissez le mot de passe utilisé lors de son exportation.</string>
+    <string name="backup_password_title">Mot de passe de sauvegarde</string>
+    <string name="backup_password_wrong_error">Mot de passe incorrect ou fichier corrompu</string>
+    <string name="category_error_duplicate">Une catégorie portant ce nom existe déjà.</string>
+    <string name="category_error_empty">Veuillez saisir un nom de catégorie.</string>
+    <string name="category_error_reserved">Ce nom est réservé par le système.</string>
+    <string name="clear_filters_action">Effacer les filtres</string>
+    <string name="confirm_delete_category_title">Supprimer la catégorie</string>
+    <string name="empty_state_filtered_desc">Essayez d\'effacer la recherche ou le filtre actif pour afficher à nouveau vos tâches.</string>
+    <string name="empty_state_filtered_title">Aucune tâche correspondante</string>
 </resources>

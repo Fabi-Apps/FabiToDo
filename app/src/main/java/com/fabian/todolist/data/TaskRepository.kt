@@ -106,7 +106,7 @@ class TaskRepository(
         return id
     }
 
-    suspend fun insertTasks(tasks: List<Task>) {
+    suspend fun insertTasks(tasks: List<Task>): List<Task> {
         val now = System.currentTimeMillis()
         val newTasks = tasks.map {
             it.copy(
@@ -121,6 +121,7 @@ class TaskRepository(
         }
         notifyWidget()
         syncTasksToCloud(savedTasks)
+        return savedTasks
     }
 
     suspend fun update(task: Task) {

@@ -157,7 +157,7 @@
     <string name="completed_tasks">完了済みタスク</string>
     <string name="completed_tasks_label">完了</string>
     <string name="confirm">確認</string>
-    <string name="confirm_delete_category">カテゴリ「%s」とそのすべてのタスクを削除しますか？</string>
+    <string name="confirm_delete_category">カテゴリ「%s」を削除しますか？このカテゴリの既存のタスクは「全般」に移動されます。</string>
     <string name="confirm_delete_task">このタスクを削除してもよろしいですか？</string>
     <string name="content_desc_add_tasks">タスクを追加</string>
     <string name="content_desc_alarm_trigger">アラームの状態</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">タスクを構造化された直感的なステップに自動分解します。</string>
     <string name="about_feature_ai_badge">Gemini AI</string>
     <string name="about_feature_design_detail">ダイナミックカラー、ダークモード、滑らかなアニメーションを備えたアダプティブなインターフェース。</string>
-    <string name="about_signal_native">100% Androidネイティブ</string>
+    <string name="about_signal_native" formatted="false">100% Androidネイティブ</string>
     <string name="date_format_dmy_desc">日 / 月 / 年（例：30/05/26）</string>
     <string name="date_format_mdy_desc">月 / 日 / 年（例：05/30/26）</string>
     <string name="date_format_ymd_desc">年 / 月 / 日（例：26/05/30）</string>
@@ -693,4 +693,18 @@
         <item>頭すっきり、生産的な1日に。新しいタスクを追加しましょう。</item>
         <item>目標の調子はどうですか？毎日のタスクを追加しましょう。</item>
     </string-array>
+    <string name="backup_password_confirm_btn">続行</string>
+    <string name="backup_password_empty_error">パスワードを入力してください</string>
+    <string name="backup_password_export_desc">保存前にこのバックアップファイルを暗号化するためのパスワードを入力してください。復元できないため、安全な場所に保管してください。</string>
+    <string name="backup_password_hint">パスワード</string>
+    <string name="backup_password_import_desc">このバックアップファイルは暗号化されています。エクスポート時に使用したパスワードを入力してください。</string>
+    <string name="backup_password_title">バックアップパスワード</string>
+    <string name="backup_password_wrong_error">パスワードが正しくないか、ファイルが破損しています</string>
+    <string name="category_error_duplicate">この名前のカテゴリは既に存在します。</string>
+    <string name="category_error_empty">カテゴリ名を入力してください。</string>
+    <string name="category_error_reserved">この名前はシステムによって予約されています。</string>
+    <string name="clear_filters_action">フィルターを解除</string>
+    <string name="confirm_delete_category_title">カテゴリを削除</string>
+    <string name="empty_state_filtered_desc">タスクを再び表示するには、検索語やフィルターを解除してみてください。</string>
+    <string name="empty_state_filtered_title">一致するタスクがありません</string>
 </resources>

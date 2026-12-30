@@ -157,7 +157,14 @@ class FirestoreSyncManager @Inject constructor(
                                     if (remoteTask.isDeleted) {
                                         if (!localTask.isDeleted) {
                                             AlarmSchedulerHelper.cancelTaskAlarms(context, localTask)
-                                            taskDao.updateTask(localTask.copy(isDeleted = true, deletedTimestamp = remoteTask.deletedTimestamp, isSynced = true))
+                                            taskDao.updateTask(
+                                                localTask.copy(
+                                                    isDeleted = true,
+                                                    deletedTimestamp = remoteTask.deletedTimestamp,
+                                                    updatedAt = maxOf(localTask.updatedAt, remoteTask.updatedAt),
+                                                    isSynced = true
+                                                )
+                                            )
                                         } else if (!localTask.isSynced) {
                                             taskDao.markTasksSynced(listOf(localTask.id))
                                         }
@@ -290,7 +297,14 @@ class FirestoreSyncManager @Inject constructor(
                     if (remoteTask.isDeleted) {
                         if (!localTask.isDeleted) {
                             AlarmSchedulerHelper.cancelTaskAlarms(context, localTask)
-                            taskDao.updateTask(localTask.copy(isDeleted = true, deletedTimestamp = remoteTask.deletedTimestamp, isSynced = true))
+                            taskDao.updateTask(
+                                localTask.copy(
+                                    isDeleted = true,
+                                    deletedTimestamp = remoteTask.deletedTimestamp,
+                                    updatedAt = maxOf(localTask.updatedAt, remoteTask.updatedAt),
+                                    isSynced = true
+                                )
+                            )
                         } else if (!localTask.isSynced) {
                             taskDao.markTasksSynced(listOf(localTask.id))
                         }
@@ -537,8 +551,17 @@ class FirestoreSyncManager @Inject constructor(
             val dirtyAt = prefs.getLong(KEY_DIRTY, 0L)
             val clockOffset = prefs.getLong(KEY_CLOCK_OFFSET, 0L)
 
-            // 0) Versión ya vista o aplicada (eco) → nada que hacer.
-            if (remoteUpdatedAt <= lastSeen) return
+            // 0) Versión ya vista o aplicada (eco). Si existen cambios locales pendientes,
+            //    deben subirse ahora aunque el documento remoto no haya avanzado.
+            if (remoteUpdatedAt <= lastSeen) {
+                if (dirtyAt > 0L) {
+                    val uid = FirebaseAuth.getInstance().currentUser?.uid
+                    if (!uid.isNullOrBlank()) {
+                        pushUserSettings(uid)
+                    }
+                }
+                return
+            }
 
             // 1) ¿El usuario tiene ediciones locales SIN SUBIR más recientes que la
             //    versión remota entrante? (marca local corregida con el desfase estimado
@@ -615,9 +638,7 @@ class FirestoreSyncManager @Inject constructor(
             //    su edición con la versión remota.
             if (prefs.getLong(KEY_DIRTY, 0L) != dirtyAt) return
 
-            editor.apply()
-
-            prefs.edit()
+            editor
                 .putLong(KEY_LAST_SEEN, remoteUpdatedAt)
                 .putLong(KEY_CLOCK_OFFSET, remoteUpdatedAt - System.currentTimeMillis())
                 // La versión remota sustituye a cualquier edición local anterior.

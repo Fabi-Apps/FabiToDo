@@ -157,7 +157,7 @@
     <string name="completed_tasks">Osatutako atazak</string>
     <string name="completed_tasks_label">Osatuta</string>
     <string name="confirm">Berretsi</string>
-    <string name="confirm_delete_category">Ezabatu \"%s\" kategoria eta bere ataza guztiak?</string>
+    <string name="confirm_delete_category">Ezabatu \"%s\" kategoria? Kategoria honetako atazak Orokorra kategoriara mugituko dira.</string>
     <string name="confirm_delete_task">Ziur zaude ataza hau ezabatu nahi duzula?</string>
     <string name="content_desc_add_tasks">Gehitu atazak</string>
     <string name="content_desc_alarm_trigger">Alarmaren egoera</string>
@@ -671,7 +671,7 @@
     <string name="about_feature_ai_detail">Atazen banaketa automatikoa urrats egituratu eta intuitiboetan.</string>
     <string name="about_feature_ai_badge">Gemini AA</string>
     <string name="about_feature_design_detail">Interfaze moldakorra kolore dinamikoekin, modu ilunarekin eta animazio leunekin.</string>
-    <string name="about_signal_native">100% Android natiboa</string>
+    <string name="about_signal_native" formatted="false">100% Android natiboa</string>
     <string name="date_format_dmy_desc">Eguna / Hilabetea / Urtea (adib. 30/05/26)</string>
     <string name="date_format_mdy_desc">Hilabetea / Eguna / Urtea (adib. 05/30/26)</string>
     <string name="date_format_ymd_desc">Urtea / Hilabetea / Eguna (adib. 26/05/30)</string>
@@ -694,4 +694,18 @@
         <item>Buru garbia, egun produktiboa. Gehitu ataza berri bat.</item>
         <item>Nola doazkizu zure helburuak? Gehitu eguneroko ataza bat.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Jarraitu</string>
+    <string name="backup_password_empty_error">Idatzi pasahitz bat</string>
+    <string name="backup_password_export_desc">Idatzi pasahitz bat babeskopia-fitxategi hau gorde aurretik zifratzeko. Gorde leku seguru batean, ezin baita berreskuratu.</string>
+    <string name="backup_password_hint">Pasahitza</string>
+    <string name="backup_password_import_desc">Babeskopia-fitxategi hau zifratuta dago. Idatzi esportatzean erabilitako pasahitza.</string>
+    <string name="backup_password_title">Babeskopiaren pasahitza</string>
+    <string name="backup_password_wrong_error">Pasahitz okerra edo fitxategi hondatua</string>
+    <string name="category_error_duplicate">Badago izen hori duen kategoria bat.</string>
+    <string name="category_error_empty">Idatzi kategoriaren izen bat.</string>
+    <string name="category_error_reserved">Izen hau sistemak erreserbatuta dauka.</string>
+    <string name="clear_filters_action">Garbitu iragazkiak</string>
+    <string name="confirm_delete_category_title">Ezabatu kategoria</string>
+    <string name="empty_state_filtered_desc">Saiatu bilaketa edo iragazki aktiboa garbitzen zure atazak berriro ikusteko.</string>
+    <string name="empty_state_filtered_title">Ez dago bat datorren atazarik</string>
 </resources>

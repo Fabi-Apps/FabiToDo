@@ -1,5 +1,12 @@
 package com.fabian.todolist.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -122,13 +130,23 @@ fun TaskAddCategoryDialog(
     showDialog: Boolean,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
-    onConfirmWithCustomization: ((name: String, color: Int?, iconName: String?) -> Unit)? = null
+    onConfirmWithCustomization: ((name: String, color: Int?, iconName: String?) -> Unit)? = null,
+    existingCategories: List<String> = emptyList()
 ) {
     if (showDialog) {
         var categoryName by remember { mutableStateOf("") }
         var selectedColor by remember { mutableStateOf<Int?>(CATEGORY_COLOR_PALETTE.first()) }
         var selectedIconName by remember { mutableStateOf("List") }
         var iconSearchQuery by remember { mutableStateOf("") }
+        var showValidationError by remember { mutableStateOf(false) }
+
+        val trimmedName = categoryName.trim()
+        val isReservedName = trimmedName.isNotEmpty() &&
+            com.fabian.todolist.data.SystemCategory.isSystemCategory(trimmedName)
+        val isDuplicateName = trimmedName.isNotEmpty() &&
+            existingCategories.any { it.equals(trimmedName, ignoreCase = true) }
+        val isEmptyError = showValidationError && trimmedName.isEmpty()
+        val hasError = isEmptyError || isReservedName || isDuplicateName
 
         val filteredIcons = remember(iconSearchQuery) {
             CategoryIconCatalog.searchIcons(iconSearchQuery)
@@ -150,12 +168,27 @@ fun TaskAddCategoryDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 480.dp)
+                        .animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
                 ) {
                     OutlinedTextField(
                         value = categoryName,
-                        onValueChange = { categoryName = it },
+                        onValueChange = {
+                            categoryName = it
+                            if (showValidationError) showValidationError = false
+                        },
                         label = { Text(stringResource(R.string.list_name)) },
                         singleLine = true,
+                        isError = hasError,
+                        supportingText = if (hasError) {
+                            {
+                                val msgRes = when {
+                                    isEmptyError -> R.string.category_error_empty
+                                    isReservedName -> R.string.category_error_reserved
+                                    else -> R.string.category_error_duplicate
+                                }
+                                Text(text = stringResource(msgRes))
+                            }
+                        } else null,
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -165,7 +198,12 @@ fun TaskAddCategoryDialog(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // Live Preview Card
-                    val previewColor = getCategoryColor(categoryName, selectedColor)
+                    val targetPreviewColor = getCategoryColor(categoryName, selectedColor)
+                    val previewColor by animateColorAsState(
+                        targetValue = targetPreviewColor,
+                        animationSpec = tween(durationMillis = 220),
+                        label = "AddCategoryPreviewColor"
+                    )
                     val previewIcon = getCategoryIconVector(categoryName, selectedIconName)
                     Surface(
                         shape = RoundedCornerShape(16.dp),
@@ -218,9 +256,18 @@ fun TaskAddCategoryDialog(
                         items(CATEGORY_COLOR_PALETTE.size) { index ->
                             val colorInt = CATEGORY_COLOR_PALETTE[index]
                             val isSelected = selectedColor == colorInt
+                            val swatchScale by animateFloatAsState(
+                                targetValue = if (isSelected) 1.1f else 1f,
+                                animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
+                                label = "AddColorSwatchScale"
+                            )
                             Box(
                                 modifier = Modifier
                                     .size(36.dp)
+                                    .graphicsLayer {
+                                        scaleX = swatchScale
+                                        scaleY = swatchScale
+                                    }
                                     .clip(CircleShape)
                                     .background(Color(colorInt))
                                     .border(
@@ -231,7 +278,7 @@ fun TaskAddCategoryDialog(
                                     .clickable { selectedColor = colorInt },
                                 contentAlignment = Alignment.Center
                             ) {
-                                if (isSelected) {
+                                AnimatedVisibility(visible = isSelected) {
                                     Icon(
                                         imageVector = Icons.Default.Check,
                                         contentDescription = null,
@@ -245,14 +292,14 @@ fun TaskAddCategoryDialog(
 
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    // Icon Selector with Search (100 icons)
+                    // Icon Selector with Search
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = stringResource(R.string.category_icon_count, stringResource(R.string.category_icon), 100),
+                            text = stringResource(R.string.category_icon_count, stringResource(R.string.category_icon), CategoryIconCatalog.ENTRIES.size),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -330,16 +377,21 @@ fun TaskAddCategoryDialog(
             confirmButton = {
                 Button(
                     onClick = {
-                        if (categoryName.isNotBlank()) {
-                            val trimmedName = categoryName.trim()
-                            if (onConfirmWithCustomization != null) {
-                                onConfirmWithCustomization(trimmedName, selectedColor, selectedIconName)
-                            } else {
-                                onConfirm(trimmedName)
-                            }
-                            onDismiss()
+                        if (trimmedName.isEmpty()) {
+                            showValidationError = true
+                            return@Button
                         }
+                        if (isReservedName || isDuplicateName) {
+                            return@Button
+                        }
+                        if (onConfirmWithCustomization != null) {
+                            onConfirmWithCustomization(trimmedName, selectedColor, selectedIconName)
+                        } else {
+                            onConfirm(trimmedName)
+                        }
+                        onDismiss()
                     },
+                    enabled = !isReservedName && !isDuplicateName,
                     modifier = Modifier.testTag("confirm_add_category")
                 ) {
                     Text(stringResource(R.string.accept), fontWeight = FontWeight.Bold)

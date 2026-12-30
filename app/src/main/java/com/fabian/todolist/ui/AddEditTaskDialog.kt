@@ -525,10 +525,16 @@ fun AddEditTaskDialog(
                                             description = genDesc
                                         }
                                         if (genCat.isNotBlank()) {
-                                            if (!categories.contains(genCat)) {
-                                                onAddCategory?.invoke(genCat)
+                                            val trimmedGenCat = genCat.trim()
+                                            if (!com.fabian.todolist.data.SystemCategory.isSystemCategory(trimmedGenCat)) {
+                                                val existingMatch = categories.firstOrNull { it.equals(trimmedGenCat, ignoreCase = true) }
+                                                if (existingMatch != null) {
+                                                    selectedCategory = existingMatch
+                                                } else {
+                                                    onAddCategory?.invoke(trimmedGenCat)
+                                                    selectedCategory = trimmedGenCat
+                                                }
                                             }
-                                            selectedCategory = genCat
                                         }
                                         if (genPriority.isNotBlank()) {
                                             selectedPriority = genPriority
@@ -850,9 +856,14 @@ fun AddEditTaskDialog(
                 TextButton(
                     onClick = {
                         val txt = newCategoryText.trim()
-                        if (txt.isNotEmpty()) {
-                            onAddCategory?.invoke(txt)
-                            selectedCategory = txt
+                        if (txt.isNotEmpty() && !com.fabian.todolist.data.SystemCategory.isSystemCategory(txt)) {
+                            val existingMatch = categories.firstOrNull { it.equals(txt, ignoreCase = true) }
+                            if (existingMatch != null) {
+                                selectedCategory = existingMatch
+                            } else {
+                                onAddCategory?.invoke(txt)
+                                selectedCategory = txt
+                            }
                         }
                         showAddCategoryDialog = false
                         newCategoryText = ""

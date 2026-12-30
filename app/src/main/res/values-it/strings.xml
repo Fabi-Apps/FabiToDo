@@ -154,7 +154,7 @@
     <string name="completed_tasks">Attività completate</string>
     <string name="completed_tasks_label">Completate</string>
     <string name="confirm">Conferma</string>
-    <string name="confirm_delete_category">Eliminare la categoria \"%s\" e tutte le sue attività?</string>
+    <string name="confirm_delete_category">Eliminare la categoria \"%s\"? Le attività esistenti in questa categoria verranno spostate in Generale.</string>
     <string name="confirm_delete_task">Sei sicuro di voler eliminare questa attività?</string>
     <string name="content_desc_add_tasks">Aggiungi attività</string>
     <string name="content_desc_alarm_trigger">Stato allarme</string>
@@ -670,7 +670,7 @@
     <string name="about_feature_ai_detail">Scomposizione automatica delle attività in passaggi strutturati e intuitivi.</string>
     <string name="about_feature_ai_badge">IA Gemini</string>
     <string name="about_feature_design_detail">Interfaccia adattiva con colori dinamici, modalità scura e animazioni fluide.</string>
-    <string name="about_signal_native">100% Android Nativo</string>
+    <string name="about_signal_native" formatted="false">100% Android Nativo</string>
     <string name="date_format_dmy_desc">Giorno / Mese / Anno (es. 30/05/26)</string>
     <string name="date_format_mdy_desc">Mese / Giorno / Anno (es. 05/30/26)</string>
     <string name="date_format_ymd_desc">Anno / Mese / Giorno (es. 26/05/30)</string>
@@ -693,4 +693,18 @@
         <item>Mente libera, giornata produttiva. Aggiungi un\'attività.</item>
         <item>Come vanno i tuoi obiettivi? Aggiungi un traguardo oggi.</item>
     </string-array>
+    <string name="backup_password_confirm_btn">Continua</string>
+    <string name="backup_password_empty_error">Inserisci una password</string>
+    <string name="backup_password_export_desc">Inserisci una password per crittografare questo file di backup prima di salvarlo. Conservala in un luogo sicuro, poiché non è possibile recuperarla.</string>
+    <string name="backup_password_hint">Password</string>
+    <string name="backup_password_import_desc">Questo file di backup è crittografato. Inserisci la password utilizzata durante l\'esportazione.</string>
+    <string name="backup_password_title">Password del backup</string>
+    <string name="backup_password_wrong_error">Password errata o file danneggiato</string>
+    <string name="category_error_duplicate">Esiste già una categoria con questo nome.</string>
+    <string name="category_error_empty">Inserisci un nome per la categoria.</string>
+    <string name="category_error_reserved">Questo nome è riservato dal sistema.</string>
+    <string name="clear_filters_action">Cancella filtri</string>
+    <string name="confirm_delete_category_title">Elimina categoria</string>
+    <string name="empty_state_filtered_desc">Prova a cancellare la ricerca o il filtro attivo per visualizzare nuovamente le tue attività.</string>
+    <string name="empty_state_filtered_title">Nessuna attività corrispondente</string>
 </resources>

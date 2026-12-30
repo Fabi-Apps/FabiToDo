@@ -11,6 +11,9 @@ import com.fabian.todolist.data.update.AppUpdateManager
 import com.fabian.todolist.data.update.AppUpdateUiState
 import com.fabian.todolist.util.AlarmSchedulerHelper
 import com.fabian.todolist.util.SecurityCryptoHelper
+import com.fabian.todolist.util.AutoBackupResult
+import com.fabian.todolist.util.LocalBackupHelper
+import com.fabian.todolist.worker.LocalAutoBackupWorker
 import com.fabian.todolist.worker.UpdateCheckWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -90,6 +93,11 @@ class SettingsViewModel @Inject constructor(
             "custom_categories" -> _categories.value = loadInitialCategories()
             "category_colors" -> _categoryColors.value = loadCategoryColors()
             "category_icons" -> _categoryIcons.value = loadCategoryIcons()
+            LocalBackupHelper.PREF_AUTO_BACKUP_ENABLED -> _autoBackupEnabled.value = p.getBoolean(LocalBackupHelper.PREF_AUTO_BACKUP_ENABLED, false)
+            LocalBackupHelper.PREF_AUTO_BACKUP_FOLDER_URI -> _autoBackupFolderUri.value = p.getString(LocalBackupHelper.PREF_AUTO_BACKUP_FOLDER_URI, null)
+            LocalBackupHelper.PREF_AUTO_BACKUP_INTERVAL_DAYS -> _autoBackupIntervalDays.value = p.getInt(LocalBackupHelper.PREF_AUTO_BACKUP_INTERVAL_DAYS, 7)
+            LocalBackupHelper.PREF_AUTO_BACKUP_LAST_TIME -> _autoBackupLastTime.value = p.getLong(LocalBackupHelper.PREF_AUTO_BACKUP_LAST_TIME, 0L)
+            LocalBackupHelper.PREF_AUTO_BACKUP_LAST_STATUS -> _autoBackupLastStatus.value = p.getString(LocalBackupHelper.PREF_AUTO_BACKUP_LAST_STATUS, "") ?: ""
         }
     }
 
@@ -134,6 +142,21 @@ class SettingsViewModel @Inject constructor(
 
     private val _encryptBackups = MutableStateFlow(prefs.getBoolean("encrypt_backups", false))
     val encryptBackups: StateFlow<Boolean> = _encryptBackups.asStateFlow()
+
+    private val _autoBackupEnabled = MutableStateFlow(prefs.getBoolean(LocalBackupHelper.PREF_AUTO_BACKUP_ENABLED, false))
+    val autoBackupEnabled: StateFlow<Boolean> = _autoBackupEnabled.asStateFlow()
+
+    private val _autoBackupFolderUri = MutableStateFlow(prefs.getString(LocalBackupHelper.PREF_AUTO_BACKUP_FOLDER_URI, null))
+    val autoBackupFolderUri: StateFlow<String?> = _autoBackupFolderUri.asStateFlow()
+
+    private val _autoBackupIntervalDays = MutableStateFlow(prefs.getInt(LocalBackupHelper.PREF_AUTO_BACKUP_INTERVAL_DAYS, 7))
+    val autoBackupIntervalDays: StateFlow<Int> = _autoBackupIntervalDays.asStateFlow()
+
+    private val _autoBackupLastTime = MutableStateFlow(prefs.getLong(LocalBackupHelper.PREF_AUTO_BACKUP_LAST_TIME, 0L))
+    val autoBackupLastTime: StateFlow<Long> = _autoBackupLastTime.asStateFlow()
+
+    private val _autoBackupLastStatus = MutableStateFlow(prefs.getString(LocalBackupHelper.PREF_AUTO_BACKUP_LAST_STATUS, "") ?: "")
+    val autoBackupLastStatus: StateFlow<String> = _autoBackupLastStatus.asStateFlow()
 
     private val _notificationsEnabled = MutableStateFlow(prefs.getBoolean("global_notifications_enabled", true))
     val notificationsEnabled: StateFlow<Boolean> = _notificationsEnabled.asStateFlow()
@@ -546,7 +569,7 @@ class SettingsViewModel @Inject constructor(
 
     fun addCategory(categoryName: String, color: Int? = null, iconName: String? = null) {
         val trimmed = categoryName.trim()
-        if (trimmed.isBlank() || _categories.value.contains(trimmed) || SystemCategory.isSystemCategory(trimmed)) return
+        if (trimmed.isBlank() || _categories.value.any { it.equals(trimmed, ignoreCase = true) } || SystemCategory.isSystemCategory(trimmed)) return
         firestoreSyncManager.recordCategoryAdded(trimmed)
         val currentList = _categories.value.toMutableList()
         val completedIndex = currentList.indexOf(SystemCategory.COMPLETED)
@@ -608,7 +631,7 @@ class SettingsViewModel @Inject constructor(
     fun renameCategory(oldName: String, newName: String) {
         if (SystemCategory.isSystemCategory(oldName) || SystemCategory.isSystemCategory(newName)) return
         val trimmedNew = newName.trim()
-        if (trimmedNew.isBlank() || (trimmedNew != oldName && _categories.value.contains(trimmedNew))) return
+        if (trimmedNew.isBlank() || _categories.value.any { it != oldName && it.equals(trimmedNew, ignoreCase = true) }) return
         if (trimmedNew == oldName) return
 
         viewModelScope.launch(Dispatchers.IO) {
@@ -620,6 +643,7 @@ class SettingsViewModel @Inject constructor(
             }
 
             withContext(Dispatchers.Main) {
+                firestoreSyncManager.recordCategoryDeleted(oldName)
                 firestoreSyncManager.recordCategoryAdded(trimmedNew)
 
                 val colorMap = _categoryColors.value.toMutableMap()
@@ -837,6 +861,87 @@ class SettingsViewModel @Inject constructor(
             refreshStorageStats()
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                 onComplete(success)
+            }
+        }
+    }
+
+    fun setAutoBackupEnabled(enabled: Boolean) {
+        _autoBackupEnabled.value = enabled
+        prefs.edit().putBoolean(LocalBackupHelper.PREF_AUTO_BACKUP_ENABLED, enabled).apply()
+        scheduleAutoBackupWorker(enabled, _autoBackupIntervalDays.value)
+    }
+
+    fun setAutoBackupFolder(folderUri: String) {
+        _autoBackupFolderUri.value = folderUri
+        prefs.edit()
+            .putString(LocalBackupHelper.PREF_AUTO_BACKUP_FOLDER_URI, folderUri)
+            .putString(LocalBackupHelper.PREF_AUTO_BACKUP_LAST_STATUS, "")
+            .apply()
+        if (_autoBackupEnabled.value) {
+            scheduleAutoBackupWorker(true, _autoBackupIntervalDays.value)
+        }
+    }
+
+    fun setAutoBackupIntervalDays(days: Int) {
+        val safeDays = if (days <= 1) 1 else 7
+        _autoBackupIntervalDays.value = safeDays
+        prefs.edit().putInt(LocalBackupHelper.PREF_AUTO_BACKUP_INTERVAL_DAYS, safeDays).apply()
+        if (_autoBackupEnabled.value) {
+            scheduleAutoBackupWorker(true, safeDays)
+        }
+    }
+
+    private fun scheduleAutoBackupWorker(enabled: Boolean, intervalDays: Int) {
+        val workManager = WorkManager.getInstance(getApplication<Application>().applicationContext)
+        if (enabled && !_autoBackupFolderUri.value.isNullOrBlank()) {
+            val request = PeriodicWorkRequestBuilder<LocalAutoBackupWorker>(
+                intervalDays.toLong().coerceAtLeast(1L),
+                TimeUnit.DAYS
+            )
+                .setConstraints(
+                    Constraints.Builder()
+                        .setRequiresStorageNotLow(true)
+                        .build()
+                )
+                .build()
+            workManager.enqueueUniquePeriodicWork(
+                LocalAutoBackupWorker.UNIQUE_WORK_NAME,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                request
+            )
+        } else {
+            workManager.cancelUniqueWork(LocalAutoBackupWorker.UNIQUE_WORK_NAME)
+        }
+    }
+
+    fun runLocalAutoBackupNow(onComplete: (AutoBackupResult) -> Unit) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val context = getApplication<Application>().applicationContext
+            val tasks = repository.getAllTasksIncludeDeletedSync()
+            val result = LocalBackupHelper.performAutoBackupToFolder(
+                context = context,
+                folderUriString = _autoBackupFolderUri.value,
+                tasks = tasks,
+                customCategories = _categories.value
+            )
+            val now = System.currentTimeMillis()
+            val statusCode = when (result) {
+                AutoBackupResult.SUCCESS -> "success"
+                AutoBackupResult.PERMISSION_LOST -> "permission_lost"
+                AutoBackupResult.NO_FOLDER -> "no_folder"
+                AutoBackupResult.ERROR -> "error"
+            }
+            val editor = prefs.edit().putString(LocalBackupHelper.PREF_AUTO_BACKUP_LAST_STATUS, statusCode)
+            if (result == AutoBackupResult.SUCCESS) {
+                editor.putLong(LocalBackupHelper.PREF_AUTO_BACKUP_LAST_TIME, now)
+            }
+            editor.apply()
+            withContext(Dispatchers.Main) {
+                if (result == AutoBackupResult.SUCCESS) {
+                    _autoBackupLastTime.value = now
+                }
+                _autoBackupLastStatus.value = statusCode
+                onComplete(result)
             }
         }
     }
