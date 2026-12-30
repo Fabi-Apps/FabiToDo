@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">Последняя версия</string>
     <string name="updates_status_up_to_date_desc">У вас установлена последняя опубликованная версия FabiToDo.</string>
     <string name="updates_view_releases_btn">Открыть страницу релизов</string>
+
+    <string name="changelog_v221_title">Исправление сборки диалогов категорий</string>
+    <string name="changelog_v221_fix_1">Устранён конфликт области видимости Compose у индикатора выбора цвета в диалогах создания и редактирования категорий.</string>
 </resources>

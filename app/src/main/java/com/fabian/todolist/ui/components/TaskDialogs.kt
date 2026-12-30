@@ -1,12 +1,15 @@
 package com.fabian.todolist.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -278,7 +281,11 @@ fun TaskAddCategoryDialog(
                                     .clickable { selectedColor = colorInt },
                                 contentAlignment = Alignment.Center
                             ) {
-                                AnimatedVisibility(visible = isSelected) {
+                                androidx.compose.animation.AnimatedVisibility(
+                                    visible = isSelected,
+                                    enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.7f),
+                                    exit = fadeOut(tween(120)) + scaleOut(targetScale = 0.7f)
+                                ) {
                                     Icon(
                                         imageVector = Icons.Default.Check,
                                         contentDescription = null,

@@ -1,6 +1,6 @@
 # 📝 FabiTodo — Gestor de Tareas Inteligente, Moderno y Multilingüe
 
-**FabiToDo** (v2.2.0) es un organizador de tareas para Android, construido con **Jetpack Compose**, **Material 3 (Material You)** y una arquitectura reactiva orientada al rendimiento.
+**FabiToDo** (v2.2.1) es un organizador de tareas para Android, construido con **Jetpack Compose**, **Material 3 (Material You)** y una arquitectura reactiva orientada al rendimiento.
 
 Repositorio oficial: [https://github.com/Fabi-Apps/FabiToDo](https://github.com/Fabi-Apps/FabiToDo)
 

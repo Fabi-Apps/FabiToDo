@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">محدّث</string>
     <string name="updates_status_up_to_date_desc">أنت تستخدم أحدث إصدار منشور من FabiToDo.</string>
     <string name="updates_view_releases_btn">فتح صفحة الإصدارات</string>
+
+    <string name="changelog_v221_title">إصلاح خطأ ترجمة نوافذ الفئات</string>
+    <string name="changelog_v221_fix_1">تم حل تعارض نطاق Compose في مؤشر تحديد اللون داخل مربعات حوار إنشاء الفئات وتعديلها.</string>
 </resources>

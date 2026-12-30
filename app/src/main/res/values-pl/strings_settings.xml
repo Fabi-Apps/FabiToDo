@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">Aktualna</string>
     <string name="updates_status_up_to_date_desc">Korzystasz z najnowszej opublikowanej wersji FabiToDo.</string>
     <string name="updates_view_releases_btn">Otwórz stronę wydań</string>
+
+    <string name="changelog_v221_title">Poprawka kompilacji okien kategorii</string>
+    <string name="changelog_v221_fix_1">Rozwiązano konflikt zakresu Compose w animowanym wskaźniku wyboru koloru w oknach tworzenia i edycji kategorii.</string>
 </resources>

@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">Eguneratuta</string>
     <string name="updates_status_up_to_date_desc">FabiToDo-ren azken bertsio argitaratua erabiltzen ari zara.</string>
     <string name="updates_view_releases_btn">Ireki bertsioen orria</string>
+
+    <string name="changelog_v221_title">Kategoria-elkarrizketetako konpilazio-konponketa</string>
+    <string name="changelog_v221_fix_1">Kategoriak sortzeko eta editatzeko elkarrizketetako kolore-hautatzailearen Compose esparru-gatazka konpondu da.</string>
 </resources>

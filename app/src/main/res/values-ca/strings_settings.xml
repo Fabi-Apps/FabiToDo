@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">Actualitzada</string>
     <string name="updates_status_up_to_date_desc">Tens instal·lada l\'última versió publicada de FabiToDo.</string>
     <string name="updates_view_releases_btn">Obre la pàgina de versions</string>
+
+    <string name="changelog_v221_title">Correcció de compilació als diàlegs de categoria</string>
+    <string name="changelog_v221_fix_1">S\'ha resolt un conflicte d\'àmbit a Compose en l\'indicador de selecció de color als diàlegs de creació i edició de categories.</string>
 </resources>

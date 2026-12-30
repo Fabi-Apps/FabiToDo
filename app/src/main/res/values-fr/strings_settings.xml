@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">À jour</string>
     <string name="updates_status_up_to_date_desc">Vous utilisez la dernière version publiée de FabiToDo.</string>
     <string name="updates_view_releases_btn">Ouvrir la page des versions</string>
+
+    <string name="changelog_v221_title">Correctif de compilation des dialogues de catégorie</string>
+    <string name="changelog_v221_fix_1">Résolution d\'un conflit de portée Compose sur l\'indicateur de sélection de couleur lors de la création ou modification de catégories.</string>
 </resources>

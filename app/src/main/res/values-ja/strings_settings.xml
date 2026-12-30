@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">最新です</string>
     <string name="updates_status_up_to_date_desc">公開されている最新バージョンの FabiToDo を使用しています。</string>
     <string name="updates_view_releases_btn">リリースページを開く</string>
+
+    <string name="changelog_v221_title">カテゴリダイアログのコンパイル修正</string>
+    <string name="changelog_v221_fix_1">カテゴリ作成および編集ダイアログの色選択インジケーターにおける Compose スコープの競合を修正しました。</string>
 </resources>

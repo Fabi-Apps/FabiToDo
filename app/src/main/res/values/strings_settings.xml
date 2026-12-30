@@ -440,4 +440,7 @@
     <string name="changelog_v220_imp_1">Completed missing translations and aligned category deletion wording across all 14 additional languages.</string>
     <string name="changelog_v220_imp_2">Refined animations across task cards, checkboxes, priority bars, category dialogs, and list headers for smoother interaction.</string>
     <string name="changelog_v220_imp_3">Updated README documentation to reflect all 16 languages and tightened release signing checks in CI for tagged versions.</string>
+
+    <string name="changelog_v221_title">Category Dialog Compilation Fix</string>
+    <string name="changelog_v221_fix_1">Resolved a Compose scope conflict on the color selection indicator in category creation and editing dialogs.</string>
 </resources>

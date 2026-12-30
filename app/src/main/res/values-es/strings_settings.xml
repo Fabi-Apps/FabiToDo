@@ -440,4 +440,7 @@
     <string name="changelog_v220_imp_1">Se completaron las traducciones pendientes y se corrigió el texto de eliminación de categorías en los 14 idiomas adicionales.</string>
     <string name="changelog_v220_imp_2">Mejora de animaciones en tarjetas de tareas, casillas de verificación, barras de prioridad, diálogos de categoría y encabezados de lista.</string>
     <string name="changelog_v220_imp_3">Actualización del README con los 16 idiomas reales y verificación estricta de firma de producción en lanzamientos etiquetados de CI.</string>
+
+    <string name="changelog_v221_title">Corrección de compilación en diálogos de categoría</string>
+    <string name="changelog_v221_fix_1">Se resolvió un conflicto de ámbito en Compose para la animación del selector de color al crear o editar categorías.</string>
 </resources>

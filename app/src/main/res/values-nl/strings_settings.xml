@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">Up-to-date</string>
     <string name="updates_status_up_to_date_desc">U gebruikt de nieuwste gepubliceerde versie van FabiToDo.</string>
     <string name="updates_view_releases_btn">Releasepagina openen</string>
+
+    <string name="changelog_v221_title">Compilatieoplossing voor categoriedialogen</string>
+    <string name="changelog_v221_fix_1">Een Compose-scopeconflict op de kleurselectie-indicator bij het maken en bewerken van categorieën is opgelost.</string>
 </resources>

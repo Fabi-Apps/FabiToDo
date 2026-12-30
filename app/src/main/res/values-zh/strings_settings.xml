@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">已是最新版本</string>
     <string name="updates_status_up_to_date_desc">您正在使用最新发布的 FabiToDo 版本。</string>
     <string name="updates_view_releases_btn">打开发布页面</string>
+
+    <string name="changelog_v221_title">修复分类对话框编译问题</string>
+    <string name="changelog_v221_fix_1">解决了创建和编辑分类对话框中颜色选择指示器的 Compose 作用域冲突问题。</string>
 </resources>

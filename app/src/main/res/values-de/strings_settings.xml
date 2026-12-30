@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">Auf dem neuesten Stand</string>
     <string name="updates_status_up_to_date_desc">Sie verwenden die neueste veröffentlichte Version von FabiToDo.</string>
     <string name="updates_view_releases_btn">Releases-Seite öffnen</string>
+
+    <string name="changelog_v221_title">Build-Korrektur für Kategoriedialoge</string>
+    <string name="changelog_v221_fix_1">Ein Compose-Scope-Konflikt bei der animierten Farbauswahl in den Dialogen zum Erstellen und Bearbeiten von Kategorien wurde behoben.</string>
 </resources>

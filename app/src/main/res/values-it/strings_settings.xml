@@ -424,4 +424,7 @@
     <string name="updates_status_up_to_date">Aggiornato</string>
     <string name="updates_status_up_to_date_desc">Stai utilizzando l\'ultima versione pubblicata di FabiToDo.</string>
     <string name="updates_view_releases_btn">Apri pagina versioni</string>
+
+    <string name="changelog_v221_title">Correzione di compilazione nei dialoghi delle categorie</string>
+    <string name="changelog_v221_fix_1">Risolto un conflitto di ambito Compose sull\'indicatore di selezione del colore nei dialoghi di creazione e modifica delle categorie.</string>
 </resources>
