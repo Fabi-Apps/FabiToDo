@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">修复分类对话框编译问题</string>
     <string name="changelog_v221_fix_1">解决了创建和编辑分类对话框中颜色选择指示器的 Compose 作用域冲突问题。</string>
+
+    <string name="changelog_v222_title">修复 BuildConfig 生成与环境默认值</string>
+    <string name="changelog_v222_fix_1">通过在默认配置中提供有效的空字符串并更新 .env.example，修复了 .env 缺少可选密钥时 BuildConfig 编译失败的问题。</string>
 </resources>

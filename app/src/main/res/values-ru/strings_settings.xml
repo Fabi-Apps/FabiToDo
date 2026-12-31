@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Исправление сборки диалогов категорий</string>
     <string name="changelog_v221_fix_1">Устранён конфликт области видимости Compose у индикатора выбора цвета в диалогах создания и редактирования категорий.</string>
+
+    <string name="changelog_v222_title">Исправление BuildConfig и параметров среды</string>
+    <string name="changelog_v222_fix_1">Исправлена генерация BuildConfig при отсутствии необязательных ключей в .env за счёт корректного пустого значения по умолчанию и обновления .env.example.</string>
 </resources>

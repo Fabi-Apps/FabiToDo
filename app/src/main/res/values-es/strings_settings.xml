@@ -443,4 +443,7 @@
 
     <string name="changelog_v221_title">Corrección de compilación en diálogos de categoría</string>
     <string name="changelog_v221_fix_1">Se resolvió un conflicto de ámbito en Compose para la animación del selector de color al crear o editar categorías.</string>
+
+    <string name="changelog_v222_title">Corrección de BuildConfig y variables de entorno</string>
+    <string name="changelog_v222_fix_1">Se corrigió la generación de BuildConfig cuando faltan claves opcionales en .env definiendo un valor vacío válido por defecto y actualizando .env.example.</string>
 </resources>

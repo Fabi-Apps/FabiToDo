@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Build-Korrektur für Kategoriedialoge</string>
     <string name="changelog_v221_fix_1">Ein Compose-Scope-Konflikt bei der animierten Farbauswahl in den Dialogen zum Erstellen und Bearbeiten von Kategorien wurde behoben.</string>
+
+    <string name="changelog_v222_title">Korrektur für BuildConfig &amp; Standardwerte</string>
+    <string name="changelog_v222_fix_1">Die Generierung von BuildConfig bei fehlenden optionalen Schlüsseln in .env wurde durch einen gültigen leeren Standardwert und die Aktualisierung von .env.example behoben.</string>
 </resources>

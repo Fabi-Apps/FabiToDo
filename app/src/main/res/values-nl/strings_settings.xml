@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Compilatieoplossing voor categoriedialogen</string>
     <string name="changelog_v221_fix_1">Een Compose-scopeconflict op de kleurselectie-indicator bij het maken en bewerken van categorieën is opgelost.</string>
+
+    <string name="changelog_v222_title">Oplossing voor BuildConfig en standaardwaarden</string>
+    <string name="changelog_v222_fix_1">Het genereren van BuildConfig bij ontbrekende optionele sleutels in .env is opgelost door een geldige lege standaardwaarde in te stellen en .env.example bij te werken.</string>
 </resources>

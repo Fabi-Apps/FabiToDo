@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Correção de compilação nos diálogos de categoria</string>
     <string name="changelog_v221_fix_1">Resolvido um conflito de escopo do Compose no indicador de seleção de cor ao criar ou editar categorias.</string>
+
+    <string name="changelog_v222_title">Correção do BuildConfig e padrões de ambiente</string>
+    <string name="changelog_v222_fix_1">Corrigida a geração do BuildConfig quando chaves opcionais são omitidas no .env ao definir um valor vazio válido por padrão e atualizar o .env.example.</string>
 </resources>

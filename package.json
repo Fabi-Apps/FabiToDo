@@ -1,0 +1,12 @@
+{
+  "name": "fabitodo-android",
+  "version": "2.2.2",
+  "private": true,
+  "description": "Entorno de servicio auxiliar para la vista previa de AI Studio del proyecto nativo Android FabiToDo.",
+  "scripts": {
+    "dev": "node preview-server.mjs",
+    "start": "node preview-server.mjs",
+    "build": "node -e \"console.log('Proyecto Android nativo: compilar con Gradle (./gradlew assembleDebug).')\"",
+    "lint": "node --check preview-server.mjs"
+  }
+}

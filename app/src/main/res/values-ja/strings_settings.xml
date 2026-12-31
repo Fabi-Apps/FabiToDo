@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">カテゴリダイアログのコンパイル修正</string>
     <string name="changelog_v221_fix_1">カテゴリ作成および編集ダイアログの色選択インジケーターにおける Compose スコープの競合を修正しました。</string>
+
+    <string name="changelog_v222_title">BuildConfig と環境既定値の修正</string>
+    <string name="changelog_v222_fix_1">.env で任意キーが未指定の場合の BuildConfig 生成エラーを、有効な空文字の既定値設定と .env.example の更新により修正しました。</string>
 </resources>

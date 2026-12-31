@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Kategoria-elkarrizketetako konpilazio-konponketa</string>
     <string name="changelog_v221_fix_1">Kategoriak sortzeko eta editatzeko elkarrizketetako kolore-hautatzailearen Compose esparru-gatazka konpondu da.</string>
+
+    <string name="changelog_v222_title">BuildConfig eta ingurune-aldagaien konponketa</string>
+    <string name="changelog_v222_fix_1">.env fitxategian aukerako gakoak falta direnean BuildConfig sortzeko errorea konpondu da balio huts lehenetsi balioduna jarriz eta .env.example eguneratuz.</string>
 </resources>

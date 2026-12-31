@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Correzione di compilazione nei dialoghi delle categorie</string>
     <string name="changelog_v221_fix_1">Risolto un conflitto di ambito Compose sull\'indicatore di selezione del colore nei dialoghi di creazione e modifica delle categorie.</string>
+
+    <string name="changelog_v222_title">Correzione di BuildConfig e valori predefiniti</string>
+    <string name="changelog_v222_fix_1">Risolta la generazione di BuildConfig quando le chiavi opzionali mancano in .env impostando un valore vuoto valido predefinito e aggiornando .env.example.</string>
 </resources>

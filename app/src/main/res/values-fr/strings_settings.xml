@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Correctif de compilation des dialogues de catégorie</string>
     <string name="changelog_v221_fix_1">Résolution d\'un conflit de portée Compose sur l\'indicateur de sélection de couleur lors de la création ou modification de catégories.</string>
+
+    <string name="changelog_v222_title">Correction de BuildConfig et des variables par défaut</string>
+    <string name="changelog_v222_fix_1">Correction de la génération de BuildConfig lorsque des clés optionnelles sont absentes de .env grâce à une valeur vide valide par défaut et à la mise à jour de .env.example.</string>
 </resources>

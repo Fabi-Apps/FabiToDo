@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Poprawka kompilacji okien kategorii</string>
     <string name="changelog_v221_fix_1">Rozwiązano konflikt zakresu Compose w animowanym wskaźniku wyboru koloru w oknach tworzenia i edycji kategorii.</string>
+
+    <string name="changelog_v222_title">Poprawka BuildConfig i zmiennych domyślnych</string>
+    <string name="changelog_v222_fix_1">Naprawiono generowanie BuildConfig przy braku opcjonalnych kluczy w pliku .env poprzez ustawienie poprawnej pustej wartości domyślnej oraz aktualizację .env.example.</string>
 </resources>

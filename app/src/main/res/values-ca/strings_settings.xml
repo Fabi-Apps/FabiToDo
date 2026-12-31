@@ -427,4 +427,7 @@
 
     <string name="changelog_v221_title">Correcció de compilació als diàlegs de categoria</string>
     <string name="changelog_v221_fix_1">S\'ha resolt un conflicte d\'àmbit a Compose en l\'indicador de selecció de color als diàlegs de creació i edició de categories.</string>
+
+    <string name="changelog_v222_title">Correcció de BuildConfig i variables d\'entorn</string>
+    <string name="changelog_v222_fix_1">S\'ha corregit la generació de BuildConfig quan s\'ometen claus opcionals a .env definint un valor buit vàlid per defecte i actualitzant .env.example.</string>
 </resources>

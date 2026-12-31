@@ -443,4 +443,7 @@
 
     <string name="changelog_v221_title">Category Dialog Compilation Fix</string>
     <string name="changelog_v221_fix_1">Resolved a Compose scope conflict on the color selection indicator in category creation and editing dialogs.</string>
+
+    <string name="changelog_v222_title">BuildConfig &amp; Environment Defaults Fix</string>
+    <string name="changelog_v222_fix_1">Fixed BuildConfig generation when optional keys are omitted in .env by defining a valid empty default and updating .env.example.</string>
 </resources>

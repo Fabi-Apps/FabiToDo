@@ -36,6 +36,7 @@ android {
     versionName = parsedVersionName
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("String", "GEMINI_API_KEY", "\"\"")
+    buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"\"")
   }
 
   // Optional debug signing config — only loaded if a keystore.properties file
